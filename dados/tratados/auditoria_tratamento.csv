@@ -1,0 +1,14 @@
+﻿id_cliente;campo_alterado;valor_original;valor_tratado;motivo_alteracao
+CLI0002;bairro_informado;Sul (Aguas Claras);Sul (Águas Claras);Padronização de grafia e acentuação do bairro
+CLI0004;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0007;bairro_informado;TAGUATINGA;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0009;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0015;bairro_informado;AGUAS CLARAS;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0022;bairro_informado;TAGUATINGA;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0026;bairro_informado;VICENTE PIRES;Vicente Pires;Padronização de grafia e acentuação do bairro
+CLI0028;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0032;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0037;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0039;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0041;bairro_informado;Norte (Aguas Claras);Norte (Águas Claras);Padronização de grafia e acentuação do bairro
+CLI0045;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
