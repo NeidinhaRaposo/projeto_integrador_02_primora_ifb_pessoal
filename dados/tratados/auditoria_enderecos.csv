@@ -1,0 +1,48 @@
+﻿id_cliente;cep;bairro_informado;cep_consultado;bairro;situacao_cep;analise_bairro;motivo_analise
+CLI0001;71926-750;Sul (Águas Claras);71926750;Sul (Águas Claras);cep_encontrado;sem_divergencia_textual;Bairro informado igual ao bairro retornado pelo ViaCEP
+CLI0002;72140-010;Sul (Águas Claras);72140010;Taguatinga Norte;cep_encontrado;possivel_conflito_localizacao;Bairro informado aponta para região diferente da consulta
+CLI0003;72140-010;Taguatinga - DF;72140010;Taguatinga Norte;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0004;71929-000;Águas Claras;71929000;Sul (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0005;00000-000;Taguatinga/DF;;;cep_invalido;endereco_nao_verificado;CEP inválido ou composto apenas por zeros
+CLI0006;;Águas Claras;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0007;;Taguatinga;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0008;72006-400;V. Pires;72006400;Setor Habitacional Vicente Pires;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0009;71926-750;Águas Claras;71926750;Sul (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0010;71950-000;Águas Claras/DF;71950000;Areal;cep_encontrado;verificar_regiao_areal;Bairro informado como Águas Claras e retornado como Areal
+CLI0011;72006-400;Vicente Pires;72006400;Setor Habitacional Vicente Pires;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0012;71950-000;Aguas Claras - DF;71950000;Areal;cep_encontrado;verificar_regiao_areal;Bairro informado como Águas Claras e retornado como Areal
+CLI0013;;guara - df;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0014;;Taguatinga;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0015;71926-750;Águas Claras;71926750;Sul (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0016;72006-400;Vicente Pires - DF;72006400;Setor Habitacional Vicente Pires;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0017;72110-800;Vte Pires;72110800;;cep_nao_encontrado;endereco_nao_verificado;CEP não encontrado na base consultada
+CLI0018;72006-530;Vte Pires;72006530;Setor Habitacional Vicente Pires;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0019;;Guará II;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0020;72130-010;Taguatinga - DF;72130010;Taguatinga Norte;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0021;72140-010;taguatinga sul;72140010;Taguatinga Norte;cep_encontrado;possivel_conflito_localizacao;Bairro informado aponta para região diferente da consulta
+CLI0022;72110-010;Taguatinga;72110010;Taguatinga Norte;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0023;72140-010;Taguatinga - DF;72140010;Taguatinga Norte;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0024;;Sul (Águas Claras);;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0025;;Taguatinga/DF;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0026;;Vicente Pires;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0027;;Guará I;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0028;71900-100;Águas Claras;71900100;Norte (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0029;71900-000;Águas Claras Sul;71900000;;cep_nao_encontrado;endereco_nao_verificado;CEP não encontrado na base consultada
+CLI0030;71901-010;Norte (Águas Claras);71901010;Norte (Águas Claras);cep_encontrado;sem_divergencia_textual;Bairro informado igual ao bairro retornado pelo ViaCEP
+CLI0031;;Guará I;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0032;71950-000;Águas Claras;71950000;Areal;cep_encontrado;verificar_regiao_areal;Bairro informado como Águas Claras e retornado como Areal
+CLI0033;72110-800;Vicente Pires - DF;72110800;;cep_nao_encontrado;endereco_nao_verificado;CEP não encontrado na base consultada
+CLI0034;;Guará II;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0035;71925-000;Águas Claras;71925000;Sul (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0036;72130-010;taguatinga sul;72130010;Taguatinga Norte;cep_encontrado;possivel_conflito_localizacao;Bairro informado aponta para região diferente da consulta
+CLI0037;71929-000;Águas Claras;71929000;Sul (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0038;72006-530;Vte Pires;72006530;Setor Habitacional Vicente Pires;cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0039;00000-000;Águas Claras;;;cep_invalido;endereco_nao_verificado;CEP inválido ou composto apenas por zeros
+CLI0040;00000-000;Águas Claras;;;cep_invalido;endereco_nao_verificado;CEP inválido ou composto apenas por zeros
+CLI0041;71901-010;Norte (Águas Claras);71901010;Norte (Águas Claras);cep_encontrado;sem_divergencia_textual;Bairro informado igual ao bairro retornado pelo ViaCEP
+CLI0042;71906-500;Águas Claras Norte;71906500;Norte (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0043;71901-010;Águas Claras Norte;71901010;Norte (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0044;71900-100;Águas Claras/DF;71900100;Norte (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0045;71900-100;Águas Claras;71900100;Norte (Águas Claras);cep_encontrado;verificar_nomenclatura_ou_detalhamento;Diferença de escrita ou detalhamento entre os bairros
+CLI0046;;Guará II;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP
+CLI0047;;;;;cep_ausente;endereco_nao_verificado;Cliente não informou o CEP

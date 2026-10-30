@@ -1,0 +1,152 @@
+import requests
+
+import pandas as pd
+from pathlib import Path
+
+#Módulo responsável pela consulta e validação de CEPs
+#A integração principal será realizada pela API dos Correios
+#Uma API pública poderá ser utilizada como alternativa para testes
+
+def consultar_cep(cep):
+    #Prepara o CEP para consulta, mantendo apenas os números
+    cep_limpo = "".join(caractere for caractere in str(cep) if caractere.isdigit())
+
+    #Verifica se o CEP possui oito dígitos e não está zerado
+    if len(cep_limpo) != 8 or cep_limpo == "00000000":
+        return {
+            "cep": cep_limpo,
+            "status": "invalido",
+            "motivo": "CEP com formato inválido ou composto apenas por zeros"
+        }
+
+    #A consulta externa será implementada na próxima etapa
+    return {
+        "cep": cep_limpo,
+        "status": "pendente",
+        "motivo": "CEP preparado para consulta externa"
+    }
+
+#Consulta um CEP na API pública ViaCEP
+def consultar_viacep(cep):
+    #Define o endereço da API para o CEP informado
+    url = f"https://viacep.com.br/ws/{cep}/json/"
+
+    try:
+        #Realiza a consulta com limite de dez segundos
+        resposta = requests.get(url, timeout=10)
+
+        #Verifica se a resposta HTTP indica sucesso
+        resposta.raise_for_status()
+
+        #Converte a resposta da API para um dicionário Python
+        dados = resposta.json()
+
+        #Verifica se o CEP não foi encontrado na base consultada
+        if dados.get("erro") in (True, "true"):
+            return {
+                "cep": cep,
+                "status": "nao_encontrado",
+                "servico": "ViaCEP",
+                "motivo": "CEP não encontrado na base consultada"
+            }
+
+        #Retorna os dados do endereço quando o CEP é encontrado
+        return dados
+
+    except (requests.exceptions.RequestException, ValueError) as erro:
+        #Retorna uma mensagem caso a consulta apresente problemas
+        return {
+            "status": "erro_consulta",
+            "servico": "ViaCEP",
+            "motivo": str(erro)
+        }
+
+#Executa testes somente quando este arquivo é iniciado diretamente
+if __name__ == "__main__":
+    #Testa um CEP preenchido
+    print(consultar_cep("71900-100"))
+
+    #Testa um CEP composto apenas por zeros
+    print(consultar_cep("00000-000"))
+
+    #Testa um CEP incompleto
+    print(consultar_cep("71900"))
+
+    #Lista dos CEPs distintos identificados no diagnóstico inicial
+    ceps_identificados = [
+        "71900000",
+        "71900100",
+        "71901010",
+        "71906500",
+        "71925000",
+        "71926750",
+        "71929000",
+        "71950000",
+        "72006400",
+        "72006530",
+        "72110010",
+        "72110800",
+        "72130010",
+        "72140010"
+    ]
+
+    #Consulta cada CEP distinto uma única vez e guarda os resultados
+    consultas_realizadas = {}
+
+    for cep in ceps_identificados:
+        consultas_realizadas[cep] = consultar_viacep(cep)
+
+    #Apresenta um resumo dos resultados já consultados
+    for cep in ceps_identificados:
+        resultado = consultas_realizadas[cep]
+
+        if resultado.get("status") in ("nao_encontrado", "erro_consulta"):
+            print(f"CEP {cep}: {resultado['status']}")
+        else:
+            print(
+                f"CEP {cep}: "
+                f"{resultado.get('logradouro', '')} | "
+                f"{resultado.get('bairro', '')} | "
+                f"{resultado.get('localidade', '')}/{resultado.get('uf', '')}"
+            )
+    #Armazena os resultados das consultas para auditoria
+    resultados_ceps = []
+
+    #Consulta os CEPs distintos e registra os resultados
+    for cep in ceps_identificados:
+        #Reutiliza o resultado da consulta já realizada
+        resultado = consultas_realizadas[cep]
+
+        resultados_ceps.append({
+            "cep_consultado": cep,
+            "servico": "ViaCEP",
+            "status": resultado.get("status", "encontrado"),
+            "logradouro": resultado.get("logradouro", ""),
+            "bairro": resultado.get("bairro", ""),
+            "cidade": resultado.get("localidade", ""),
+            "uf": resultado.get("uf", "")
+        })
+
+    #Exibe a quantidade de resultados registrados
+    print(f"Total de resultados registrados: {len(resultados_ceps)}")
+
+        #Define a pasta de destino dos resultados das consultas
+    pasta_destino = Path(__file__).resolve().parent.parent / "dados" / "tratados"
+    pasta_destino.mkdir(parents=True, exist_ok=True)
+
+    #Transforma os resultados das consultas em uma tabela
+    tabela_ceps = pd.DataFrame(resultados_ceps)
+
+    #Define o caminho do arquivo de validação
+    arquivo_destino = pasta_destino / "validacao_ceps.csv"
+
+    #Grava os resultados sem incluir o índice do Pandas
+    tabela_ceps.to_csv(arquivo_destino, index=False, encoding="utf-8-sig")
+
+    #Confirma a criação do arquivo
+    print(f"Arquivo de validação criado: {arquivo_destino}")
+    print(f"Total de CEPs registrados no CSV: {len(tabela_ceps)}")
+
+
+
+

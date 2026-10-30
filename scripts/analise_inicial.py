@@ -125,6 +125,50 @@ print(ceps_invalidos.sum())
 print("\nRegistros com CEP de tamanho inválido:")
 print(dados.loc[ceps_invalidos, ["id_cliente", "cep"]])
 
+#Conta quantas vezes cada CEP preenchido aparece no arquivo
+frequencia_ceps = ceps_comparacao[ceps_comparacao != ""].value_counts()
+
+#Identifica os CEPs que aparecem mais de uma vez
+ceps_repetidos = frequencia_ceps[frequencia_ceps > 1]
+
+#Exibe a quantidade de CEPs distintos que possuem repetições
+print("\nQuantidade de CEPs distintos repetidos:")
+print(len(ceps_repetidos))
+
+#Exibe os CEPs repetidos e suas respectivas frequências
+print("\nCEPs repetidos e quantidade de ocorrências:")
+print(ceps_repetidos.to_string())
+
+#Identifica registros que possuem CEP composto apenas por zeros
+ceps_zerados = ceps_comparacao == "00000000"
+
+#Exibe a quantidade de registros com CEP zerado
+print("\nQuantidade de registros com CEP zerado:")
+print(ceps_zerados.sum())
+
+#Exibe os clientes e bairros associados aos CEPs zerados
+print("\nClientes com CEP zerado:")
+print(dados.loc[ceps_zerados, ["id_cliente", "bairro_informado", "cep"]].to_string(index=False))
+
+#Seleciona os CEPs preenchidos que não são compostos apenas por zeros
+ceps_consultaveis = ceps_comparacao[
+    (ceps_comparacao != "") &
+    (ceps_comparacao != "00000000") &
+    (ceps_comparacao.str.len() == 8)
+]
+
+#Identifica os CEPs distintos disponíveis para consulta externa
+ceps_unicos_consultaveis = sorted(ceps_consultaveis.unique())
+
+#Exibe a quantidade de CEPs distintos disponíveis para consulta
+print("\nQuantidade de CEPs distintos disponíveis para consulta:")
+print(len(ceps_unicos_consultaveis))
+
+#Exibe a lista de CEPs que poderão ser consultados
+print("\nCEPs disponíveis para consulta:")
+for cep in ceps_unicos_consultaveis:
+    print(cep)
+
 #Verifica espaços desnecessários no início ou no final dos valores
 #Analisa todas as colunas sem modificar o CSV original
 print("\nQuantidade de valores com espaços nas extremidades por coluna:")
