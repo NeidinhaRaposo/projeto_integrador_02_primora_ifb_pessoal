@@ -37,3 +37,27 @@ CLI0039;telefone;+55 61 97246-7325;(61) 97246-7325;Padronização do formato do 
 CLI0042;telefone;+55 61 95712-9955;(61) 95712-9955;Padronização do formato do telefone
 CLI0043;telefone;61911086890;(61) 91108-6890;Padronização do formato do telefone
 CLI0047;telefone;61914391105;(61) 91439-1105;Padronização do formato do telefone
+CLI0003;data_cadastro;28/02/2022;2022-02-28;Padronização do formato da data de cadastro
+CLI0004;data_cadastro;Dec 24, 2023;2023-12-24;Padronização do formato da data de cadastro
+CLI0005;data_cadastro;08-01-2022;2022-01-08;Padronização do formato da data de cadastro
+CLI0008;data_cadastro;Aug 18, 2022;2022-08-18;Padronização do formato da data de cadastro
+CLI0010;data_cadastro;03/03/2021;2021-03-03;Padronização do formato da data de cadastro
+CLI0014;data_cadastro;02-05-2023;2023-05-02;Padronização do formato da data de cadastro
+CLI0017;data_cadastro;Feb 28, 2023;2023-02-28;Padronização do formato da data de cadastro
+CLI0018;data_cadastro;15-08-2024;2024-08-15;Padronização do formato da data de cadastro
+CLI0020;data_cadastro;25/08/2025;2025-08-25;Padronização do formato da data de cadastro
+CLI0021;data_cadastro;18/02/2022;2022-02-18;Padronização do formato da data de cadastro
+CLI0023;data_cadastro;jul 21, 2022;2022-07-21;Padronização do formato da data de cadastro
+CLI0024;data_cadastro;25-01-2022;2022-01-25;Padronização do formato da data de cadastro
+CLI0025;data_cadastro;10/10/2024;2024-10-10;Padronização do formato da data de cadastro
+CLI0028;data_cadastro;03-05-2022;2022-05-03;Padronização do formato da data de cadastro
+CLI0031;data_cadastro;18/07/2025;2025-07-18;Padronização do formato da data de cadastro
+CLI0032;data_cadastro;Feb 18, 2022;2022-02-18;Padronização do formato da data de cadastro
+CLI0033;data_cadastro;03-01-2022;2022-01-03;Padronização do formato da data de cadastro
+CLI0034;data_cadastro;Apr 3, 2025;2025-04-03;Padronização do formato da data de cadastro
+CLI0037;data_cadastro;Dec 16, 2023;2023-12-16;Padronização do formato da data de cadastro
+CLI0038;data_cadastro;27/10/2025;2025-10-27;Padronização do formato da data de cadastro
+CLI0039;data_cadastro;22-11-2022;2022-11-22;Padronização do formato da data de cadastro
+CLI0042;data_cadastro;06/02/2024;2024-02-06;Padronização do formato da data de cadastro
+CLI0043;data_cadastro;nov 19, 2021;2021-11-19;Padronização do formato da data de cadastro
+CLI0045;data_cadastro;04/08/2023;2023-08-04;Padronização do formato da data de cadastro

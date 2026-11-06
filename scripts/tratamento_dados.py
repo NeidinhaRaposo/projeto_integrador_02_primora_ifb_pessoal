@@ -106,6 +106,47 @@ telefones_alterados = (
 #Exibe a quantidade de telefones padronizados
 print(f"\nQuantidade de telefones padronizados: {telefones_alterados.sum()}")
 
+#Padroniza as datas de cadastro para o formato AAAA-MM-DD
+def padronizar_data(data):
+    #Preserva valores ausentes
+    if pd.isna(data) or not str(data).strip():
+        return data
+
+    data = str(data).strip()
+
+    #Formatos encontrados no arquivo original
+    formatos = [
+        "%Y-%m-%d",
+        "%d/%m/%Y",
+        "%d-%m-%Y",
+        "%b %d, %Y"
+    ]
+
+    #Tenta converter a data utilizando os formatos conhecidos
+    for formato in formatos:
+        try:
+            return pd.to_datetime(data, format=formato).strftime("%Y-%m-%d")
+        except (ValueError, TypeError):
+            continue
+
+    #Preserva valores que não puderam ser interpretados
+    return data
+
+
+#Aplica a padronização das datas na cópia dos dados
+dados_tratados["data_cadastro"] = dados_tratados["data_cadastro"].apply(
+    padronizar_data
+)
+
+#Identifica as datas que foram modificadas
+datas_alteradas = (
+    dados_originais["data_cadastro"].fillna("")
+    != dados_tratados["data_cadastro"].fillna("")
+)
+
+#Exibe a quantidade de datas padronizadas
+print(f"\nQuantidade de datas padronizadas: {datas_alteradas.sum()}")
+
 #Cria uma lista para armazenar os registros de auditoria
 registros_auditoria = []
 
@@ -151,6 +192,16 @@ for indice in dados_originais.index[telefones_alterados]:
         "motivo_alteracao": "Padronização do formato do telefone"
     })
 
+#Registra na auditoria as datas de cadastro modificadas
+for indice in dados_originais.index[datas_alteradas]:
+    registros_auditoria.append({
+        "id_cliente": dados_originais.loc[indice, "id_cliente"],
+        "campo_alterado": "data_cadastro",
+        "valor_original": dados_originais.loc[indice, "data_cadastro"],
+        "valor_tratado": dados_tratados.loc[indice, "data_cadastro"],
+        "motivo_alteracao": "Padronização do formato da data de cadastro"
+    })
+    
 #Converte os registros de auditoria em um DataFrame
 dados_auditoria = pd.DataFrame(registros_auditoria)
 
