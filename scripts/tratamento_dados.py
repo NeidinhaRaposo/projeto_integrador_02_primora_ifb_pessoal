@@ -68,6 +68,44 @@ for indice in dados_originais.index[bairros_alterados]:
         f" -> {dados_tratados.loc[indice, 'bairro_informado']}"
     )
 
+#Padroniza telefones brasileiros, preservando valores ausentes
+def padronizar_telefone(telefone):
+    #Preserva valores ausentes
+    if pd.isna(telefone):
+        return telefone
+
+    #Remove espaços, parênteses, hífens e outros caracteres não numéricos
+    numeros = "".join(caractere for caractere in telefone if caractere.isdigit())
+
+    #Remove o código do Brasil quando presente
+    if len(numeros) in (12, 13) and numeros.startswith("55"):
+        numeros = numeros[2:]
+
+    #Preserva números que não correspondem ao formato esperado
+    if len(numeros) not in (10, 11):
+        return telefone
+
+    #Separa o DDD do número
+    ddd = numeros[:2]
+    numero = numeros[2:]
+
+    #Formata celulares e telefones fixos
+    return f"({ddd}) {numero[:-4]}-{numero[-4:]}"
+
+#Aplica a padronização dos telefones somente na cópia dos dados
+dados_tratados["telefone"] = dados_tratados["telefone"].apply(
+    padronizar_telefone
+)
+
+#Identifica os registros cujos telefones foram modificados
+telefones_alterados = (
+    dados_originais["telefone"].fillna("")
+    != dados_tratados["telefone"].fillna("")
+)
+
+#Exibe a quantidade de telefones padronizados
+print(f"\nQuantidade de telefones padronizados: {telefones_alterados.sum()}")
+
 #Cria uma lista para armazenar os registros de auditoria
 registros_auditoria = []
 
@@ -92,7 +130,28 @@ for indice in dados_originais.index[bairros_alterados]:
         "motivo_alteracao": "Padronização de grafia e acentuação do bairro"
     })
 
-    #Converte os registros de auditoria em um DataFrame
+#Percorre os registros que tiveram o telefone modificado
+for indice in dados_originais.index[telefones_alterados]:
+
+    #Obtém o identificador do cliente
+    id_cliente = dados_originais.loc[indice, "id_cliente"]
+
+    #Obtém o telefone original
+    valor_original = dados_originais.loc[indice, "telefone"]
+
+    #Obtém o telefone padronizado
+    valor_tratado = dados_tratados.loc[indice, "telefone"]
+
+    #Registra a alteração e sua justificativa
+    registros_auditoria.append({
+        "id_cliente": id_cliente,
+        "campo_alterado": "telefone",
+        "valor_original": valor_original,
+        "valor_tratado": valor_tratado,
+        "motivo_alteracao": "Padronização do formato do telefone"
+    })
+
+#Converte os registros de auditoria em um DataFrame
 dados_auditoria = pd.DataFrame(registros_auditoria)
 
 #Exibe a quantidade de alterações registradas na auditoria
