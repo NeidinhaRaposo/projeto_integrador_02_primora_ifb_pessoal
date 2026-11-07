@@ -61,3 +61,12 @@ CLI0039;data_cadastro;22-11-2022;2022-11-22;Padronização do formato da data de
 CLI0042;data_cadastro;06/02/2024;2024-02-06;Padronização do formato da data de cadastro
 CLI0043;data_cadastro;nov 19, 2021;2021-11-19;Padronização do formato da data de cadastro
 CLI0045;data_cadastro;04/08/2023;2023-08-04;Padronização do formato da data de cadastro
+CLI0014;cnpj;27868011280598;27.868.011/2805-98;Padronização do formato do CNPJ
+CLI0016;cnpj;36541458685014;36.541.458/6850-14;Padronização do formato do CNPJ
+CLI0019;cnpj;48951343320037;48.951.343/3200-37;Padronização do formato do CNPJ
+CLI0022;cnpj;66587603669096;66.587.603/6690-96;Padronização do formato do CNPJ
+CLI0023;cnpj;34670656272980;34.670.656/2729-80;Padronização do formato do CNPJ
+CLI0025;cnpj;27193745299124;27.193.745/2991-24;Padronização do formato do CNPJ
+CLI0026;cnpj;49190586518506;49.190.586/5185-06;Padronização do formato do CNPJ
+CLI0042;cnpj;19693792374740;19.693.792/3747-40;Padronização do formato do CNPJ
+CLI0044;cnpj;53394210470952;53.394.210/4709-52;Padronização do formato do CNPJ

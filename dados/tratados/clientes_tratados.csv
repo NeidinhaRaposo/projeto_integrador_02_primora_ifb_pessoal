@@ -12,19 +12,19 @@ CLI0010;Papelaria Horizonte;34.309.805/0097-88;(61) 91931-9320;contato@papelaria
 CLI0011;Ferragens União;93.990.916/9985-43;(61) 94203-5886;contato@ferragensuni.com.br;Vicente Pires;72006-400;Brasília;DF;2022-07-09;Bruno Almeida
 CLI0012;Mercado Cantinho do Sabor;79.911.838/4251-35;(61) 93117-2421;contato@mercadocanti.com.br;Aguas Claras - DF;71950-000;Brasília;DF;2023-09-15;Diego Martins
 CLI0013;Loja Fatima Confecções;24.118.244/9353-48;(61) 95114-1832;contato@lojafatimaco.com.br;guara - df;;Brasília;DF;2024-11-03;Bruno Almeida
-CLI0014;Depósito São Roque;27868011280598;(61) 98041-3088;contato@depósitosãor.com.br;Taguatinga;;Brasília;DF;2023-05-02;Rafael Souza
+CLI0014;Depósito São Roque;27.868.011/2805-98;(61) 98041-3088;contato@depósitosãor.com.br;Taguatinga;;Brasília;DF;2023-05-02;Rafael Souza
 CLI0015;Comercial Rio Bonito;69.232.260/2563-42;(61) 3491-1634;contato@comercialrio.com.br;Águas Claras;71926-750;Brasília;DF;2022-08-28;Camila Torres
-CLI0016;Minimercado Vitória Régia;36541458685014;(61) 95349-1626;contato@minimercadov.com.br;Vicente Pires - DF;72006-400;Brasília;DF;2024-10-04;Bruno Almeida
+CLI0016;Minimercado Vitória Régia;36.541.458/6850-14;(61) 95349-1626;contato@minimercadov.com.br;Vicente Pires - DF;72006-400;Brasília;DF;2024-10-04;Bruno Almeida
 CLI0017;Casa de Carnes Ouro Fino;93.406.088/3561-59;(61) 99903-8359;contato@casadecarnes.com.br;Vte Pires;72110-800;Brasília;DF;2023-02-28;Diego Martins
 CLI0018;Armazém Planalto;82.366.299/4680-44;(61) 98043-6279;contato@armazémplana.com.br;Vte Pires;72006-530;Brasília;DF;2024-08-15;Camila Torres
-CLI0019;Bazar Flor de Lis;48951343320037;(61) 3970-2193;contato@bazarflordel.com.br;Guará II;;Brasília;DF;2025-07-15;Camila Torres
+CLI0019;Bazar Flor de Lis;48.951.343/3200-37;(61) 3970-2193;contato@bazarflordel.com.br;Guará II;;Brasília;DF;2025-07-15;Camila Torres
 CLI0020;Mercado Bom Preço DF;20.163.287/0831-72;(61) 99702-6198;contato@mercadobompr.com.br;Taguatinga - DF;72130-010;Brasília;DF;2025-08-25;Diego Martins
 CLI0021;Distribuidora Cerrado Norte;77.434.873/4714-34;(61) 95291-0691;contato@distribuidor.com.br;taguatinga sul;72140-010;Brasília;DF;2022-02-18;Camila Torres
-CLI0022;Comercial Águas do Sul;66587603669096;(61) 91096-6763;contato@comercialágu.com.br;Taguatinga;72110-010;Brasília;DF;2024-07-10;Diego Martins
-CLI0023;Padaria Trigo Dourado;34670656272980;(61) 91444-2375;contato@padariatrigo.com.br;Taguatinga - DF;72140-010;Brasília;DF;2022-07-21;Juliana Reis
+CLI0022;Comercial Águas do Sul;66.587.603/6690-96;(61) 91096-6763;contato@comercialágu.com.br;Taguatinga;72110-010;Brasília;DF;2024-07-10;Diego Martins
+CLI0023;Padaria Trigo Dourado;34.670.656/2729-80;(61) 91444-2375;contato@padariatrigo.com.br;Taguatinga - DF;72140-010;Brasília;DF;2022-07-21;Juliana Reis
 CLI0024;Loja de Utilidades Girassol;37.556.464/1708-05;(61) 92124-1659;contato@lojadeutilid.com.br;Sul (Águas Claras);;Brasília;DF;2022-01-25;Camila Torres
-CLI0025;Empório do Produtor;27193745299124;(61) 3692-1420;contato@empóriodopro.com.br;Taguatinga/DF;;Brasília;DF;2024-10-10;Juliana Reis
-CLI0026;Mercadinho Recanto Feliz;49190586518506;(61) 92729-8102;contato@mercadinhore.com.br;Vicente Pires;;Brasília;DF;2024-11-12;Camila Torres
+CLI0025;Empório do Produtor;27.193.745/2991-24;(61) 3692-1420;contato@empóriodopro.com.br;Taguatinga/DF;;Brasília;DF;2024-10-10;Juliana Reis
+CLI0026;Mercadinho Recanto Feliz;49.190.586/5185-06;(61) 92729-8102;contato@mercadinhore.com.br;Vicente Pires;;Brasília;DF;2024-11-12;Camila Torres
 CLI0027;Casa da Limpeza Total;87.769.453/1473-79;(61) 3784-7209;contato@casadalimpez.com.br;Guará I;;Brasília;DF;2024-01-11;Bruno Almeida
 CLI0028;Comercial Serra Azul;49.480.831/3678-37;(61) 98342-1282;contato@comercialser.com.br;Águas Claras;71900-100;Brasília;DF;2022-05-03;Juliana Reis
 CLI0029;Armazém Fazendinha;85.685.574/4431-35;(61) 3860-9779;contato@armazémfazen.com.br;Águas Claras Sul;71900-000;Brasília;DF;2022-12-25;Camila Torres
@@ -40,9 +40,9 @@ CLI0038;Empório Chão Vermelho;78.263.982/1465-84;(61) 3389-5891;contato@empór
 CLI0039;Distribuidora Horizonte Azul;58.867.533/9636-05;(61) 97246-7325;contato@distribuidor.com.br;Águas Claras;00000-000;Brasília;DF;2022-11-22;Juliana Reis
 CLI0040;Casa de Materiais Rocha;71.870.262/1745-96;(61) 3972-6383;contato@casademateri.com.br;Águas Claras;00000-000;Brasília;DF;2025-11-28;Juliana Reis
 CLI0041;Mercado Popular Central;13.431.611/7240-05;(61) 3400-6873;contato@mercadopopul.com.br;Norte (Águas Claras);71901-010;Brasília;DF;2022-07-12;Camila Torres
-CLI0042;Comercial Passo Firme;19693792374740;(61) 95712-9955;contato@comercialpas.com.br;Águas Claras Norte;71906-500;Brasília;DF;2024-02-06;Bruno Almeida
+CLI0042;Comercial Passo Firme;19.693.792/3747-40;(61) 95712-9955;contato@comercialpas.com.br;Águas Claras Norte;71906-500;Brasília;DF;2024-02-06;Bruno Almeida
 CLI0043;Bazar Sol Nascente;43.671.369/5944-06;(61) 91108-6890;contato@bazarsolnasc.com.br;Águas Claras Norte;71901-010;Brasília;DF;2021-11-19;Diego Martins
-CLI0044;Depósito Cerrado Sul;53394210470952;(61) 3402-6352;contato@depósitocerr.com.br;Águas Claras/DF;71900-100;Brasília;DF;2022-07-24;Camila Torres
+CLI0044;Depósito Cerrado Sul;53.394.210/4709-52;(61) 3402-6352;contato@depósitocerr.com.br;Águas Claras/DF;71900-100;Brasília;DF;2022-07-24;Camila Torres
 CLI0045;Loja Multi Utilidades;47.451.712/3685-16;(61) 3370-9791;contato@lojamultiuti.com.br;Águas Claras;71900-100;Brasília;DF;2023-08-04;Bruno Almeida
 CLI0046;Armazém Boa Colheita;37.098.593/1746-12;(61) 3138-5986;contato@armazémboaco.com.br;Guará II;;Brasília;DF;2021-02-16;Camila Torres
 CLI0047;Mercadinho Sem Endereço Completo;82.675.869/2617-96;(61) 91439-1105;contato@semendereco.com.br;;;Brasília;DF;2022-06-23;Juliana Reis

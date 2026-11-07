@@ -147,6 +147,37 @@ datas_alteradas = (
 #Exibe a quantidade de datas padronizadas
 print(f"\nQuantidade de datas padronizadas: {datas_alteradas.sum()}")
 
+#Padroniza a apresentação dos CNPJs, preservando valores ausentes
+def padronizar_cnpj(cnpj):
+    #Preserva valores ausentes
+    if pd.isna(cnpj) or not str(cnpj).strip():
+        return cnpj
+
+    #Mantém apenas os dígitos numéricos
+    numeros = "".join(caractere for caractere in str(cnpj) if caractere.isdigit())
+
+    #Preserva valores que não possuem exatamente 14 dígitos
+    if len(numeros) != 14:
+        return cnpj
+
+    #Aplica a máscara padrão do CNPJ
+    return f"{numeros[:2]}.{numeros[2:5]}.{numeros[5:8]}/{numeros[8:12]}-{numeros[12:]}"
+
+
+#Aplica a padronização dos CNPJs na cópia dos dados
+dados_tratados["cnpj"] = dados_tratados["cnpj"].apply(
+    padronizar_cnpj
+)
+
+#Identifica os CNPJs cuja apresentação foi modificada
+cnpjs_alterados = (
+    dados_originais["cnpj"].fillna("")
+    != dados_tratados["cnpj"].fillna("")
+)
+
+#Exibe a quantidade de CNPJs padronizados
+print(f"\nQuantidade de CNPJs padronizados: {cnpjs_alterados.sum()}")
+
 #Cria uma lista para armazenar os registros de auditoria
 registros_auditoria = []
 
@@ -201,7 +232,17 @@ for indice in dados_originais.index[datas_alteradas]:
         "valor_tratado": dados_tratados.loc[indice, "data_cadastro"],
         "motivo_alteracao": "Padronização do formato da data de cadastro"
     })
-    
+
+#Registra na auditoria os CNPJs padronizados
+for indice in dados_originais.index[cnpjs_alterados]:
+    registros_auditoria.append({
+        "id_cliente": dados_originais.loc[indice, "id_cliente"],
+        "campo_alterado": "cnpj",
+        "valor_original": dados_originais.loc[indice, "cnpj"],
+        "valor_tratado": dados_tratados.loc[indice, "cnpj"],
+        "motivo_alteracao": "Padronização do formato do CNPJ"
+    })
+
 #Converte os registros de auditoria em um DataFrame
 dados_auditoria = pd.DataFrame(registros_auditoria)
 
