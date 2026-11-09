@@ -1,4 +1,5 @@
 ﻿cep_consultado,servico,status,logradouro,bairro,cidade,uf
+00000000,ViaCEP,invalido,,,,
 71900000,ViaCEP,nao_encontrado,,,,
 71900100,ViaCEP,encontrado,Avenida das Castanheiras,Norte (Águas Claras),Brasília,DF
 71901010,ViaCEP,encontrado,Quadra 301 Rua A Conjunto 1,Norte (Águas Claras),Brasília,DF

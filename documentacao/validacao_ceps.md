@@ -163,3 +163,24 @@ O tratamento dos demais campos cadastrais permanece para as próximas etapas do 
 **Data:** 30/10/2026.
 
 **Atividades desenvolvidas:** ampliação da análise exploratória dos CEPs, implementação das consultas à API ViaCEP, cruzamento dos dados, classificação das divergências, geração dos arquivos de auditoria, registro das dependências e validação da execução no repositório oficial.
+
+## Atualização de 09/11/2026
+
+### Integração da função de validação com o ViaCEP
+
+A função `consultar_cep()`, localizada em `scripts/consulta_cep.py`, foi atualizada para realizar consultas externas por meio da função `consultar_viacep()`.
+
+Anteriormente, os CEPs com oito dígitos recebiam o status `pendente`. Após a alteração, os CEPs válidos são encaminhados à API ViaCEP.
+
+### Testes realizados
+
+- CEP válido `71900-100`: consulta realizada com sucesso.
+- CEP inválido `00000-000`: rejeitado.
+- CEP incompleto `71900`: rejeitado.
+- CEPs distintos consultados: 14.
+- CEPs encontrados: 12.
+- CEPs não encontrados: 2.
+
+O arquivo `dados/tratados/validacao_ceps.csv` foi atualizado com os resultados das consultas.
+
+O CSV original dos clientes permanece inalterado.

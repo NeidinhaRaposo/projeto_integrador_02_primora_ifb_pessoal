@@ -19,12 +19,8 @@ def consultar_cep(cep):
             "motivo": "CEP com formato inválido ou composto apenas por zeros"
         }
 
-    #A consulta externa será implementada na próxima etapa
-    return {
-        "cep": cep_limpo,
-        "status": "pendente",
-        "motivo": "CEP preparado para consulta externa"
-    }
+    #Consulta o CEP válido na API pública ViaCEP
+    return consultar_viacep(cep_limpo)
 
 #Consulta um CEP na API pública ViaCEP
 def consultar_viacep(cep):
@@ -72,35 +68,30 @@ if __name__ == "__main__":
     #Testa um CEP incompleto
     print(consultar_cep("71900"))
 
-    #Lista dos CEPs distintos identificados no diagnóstico inicial
-    ceps_identificados = [
-        "71900000",
-        "71900100",
-        "71901010",
-        "71906500",
-        "71925000",
-        "71926750",
-        "71929000",
-        "71950000",
-        "72006400",
-        "72006530",
-        "72110010",
-        "72110800",
-        "72130010",
-        "72140010"
-    ]
+    #Define o caminho do CSV original dos clientes
+    caminho_clientes = Path(__file__).resolve().parent.parent / "dados" / "02-clientes_distribuidora_vetor.csv"
+
+    #Lê os CEPs do CSV original, preservando os valores como texto
+    clientes = pd.read_csv(caminho_clientes, sep=";", dtype=str)
+
+    #Obtém os CEPs distintos, removendo pontuação e valores ausentes
+    ceps_identificados = sorted({
+        "".join(caractere for caractere in cep if caractere.isdigit())
+        for cep in clientes["cep"].dropna()
+        if str(cep).strip()
+    })
 
     #Consulta cada CEP distinto uma única vez e guarda os resultados
     consultas_realizadas = {}
 
     for cep in ceps_identificados:
-        consultas_realizadas[cep] = consultar_viacep(cep)
+        consultas_realizadas[cep] = consultar_cep(cep)
 
     #Apresenta um resumo dos resultados já consultados
     for cep in ceps_identificados:
         resultado = consultas_realizadas[cep]
 
-        if resultado.get("status") in ("nao_encontrado", "erro_consulta"):
+        if resultado.get("status") in ("invalido", "nao_encontrado", "erro_consulta"):
             print(f"CEP {cep}: {resultado['status']}")
         else:
             print(
