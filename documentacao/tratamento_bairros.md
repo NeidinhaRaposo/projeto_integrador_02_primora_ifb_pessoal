@@ -98,3 +98,74 @@ Ainda não foram realizados os tratamentos previstos para outros campos, como da
 A validação externa dos CEPs e sua correspondência com os endereços também permanecem pendentes.
 
 Os arquivos gerados representam, portanto, **uma versão parcial do tratamento dos dados**, que será ampliada nas próximas etapas do projeto.
+
+### 9. Revisão e ampliação da padronização — 13/11/2026
+
+Foi realizada uma revisão das regras de padronização dos bairros, com o objetivo de eliminar variações de grafia ainda presentes no arquivo tratado.
+
+A revisão considerou todas as 47 linhas do conjunto de dados original e identificou 25 grafias distintas preenchidas, além de um registro com bairro ausente.
+
+#### 9.1. Regras atualizadas
+
+As seguintes convenções foram adotadas:
+
+| Variações identificadas | Valor padronizado |
+|---|---|
+| Aguas claras, aguas claras, Águas Claras, AGUAS CLARAS, Aguas Claras - DF, Águas Claras/DF | Águas Claras |
+| Norte (Águas Claras), Norte (Aguas Claras), Águas Claras Norte | Águas Claras Norte |
+| Sul (Águas Claras), Sul (Aguas Claras), Águas Claras Sul | Águas Claras Sul |
+| TAGUATINGA, Taguatinga, Taguatinga - DF, Taguatinga/DF | Taguatinga |
+| taguatinga sul | Taguatinga Sul |
+| Vicente Pires, VICENTE PIRES, Vicente Pires - DF, Vte Pires, V. Pires | Vicente Pires |
+| guara - df | Guará |
+| Guará I | Guará I |
+| Guará II | Guará II |
+
+As referências à unidade federativa foram retiradas do campo de bairro quando redundantes, considerando a existência da coluna `uf`.
+
+As distinções geográficas entre Norte, Sul, Guará I e Guará II foram preservadas.
+
+O bairro ausente permaneceu sem preenchimento, evitando a criação de informações não fornecidas na origem.
+
+#### 9.2. Resultados da execução
+
+A execução atualizada de `scripts/tratamento_dados.py` apresentou os seguintes resultados:
+
+- 33 registros com bairros modificados;
+- 25 registros com telefones padronizados;
+- 24 registros com datas padronizadas;
+- 9 registros com CNPJs formatados;
+- 91 registros de auditoria gerados.
+
+A conferência da coluna `bairro_informado` no arquivo tratado apresentou:
+
+| Bairro padronizado | Quantidade |
+|---|---:|
+| Águas Claras | 14 |
+| Taguatinga | 8 |
+| Vicente Pires | 8 |
+| Águas Claras Sul | 4 |
+| Águas Claras Norte | 4 |
+| Guará II | 3 |
+| Taguatinga Sul | 2 |
+| Guará I | 2 |
+| Guará | 1 |
+| Não informado | 1 |
+| **Total** | **47** |
+
+#### 9.3. Preservação e rastreabilidade
+
+O arquivo original `dados/02-clientes_distribuidora_vetor.csv` foi preservado.
+
+Os resultados atualizados foram exportados para:
+
+- `dados/tratados/clientes_tratados.csv`
+- `dados/tratados/auditoria_tratamento.csv`
+
+As modificações realizadas nos bairros foram registradas na auditoria, permitindo identificar os valores originais, os valores padronizados e os clientes correspondentes.
+
+#### 9.4. Situação da etapa
+
+A revisão das grafias dos bairros foi concluída para os valores presentes no conjunto de dados analisado.
+
+A conclusão desta etapa não representa a validação integral dos endereços. A consistência entre bairros, CEPs e demais informações geográficas será considerada nas verificações específicas de endereços.

@@ -184,3 +184,38 @@ Anteriormente, os CEPs com oito dígitos recebiam o status `pendente`. Após a a
 O arquivo `dados/tratados/validacao_ceps.csv` foi atualizado com os resultados das consultas.
 
 O CSV original dos clientes permanece inalterado.
+
+### Revisão da auditoria de endereços — 13/11/2026
+
+Após a ampliação da padronização dos bairros, foi executado novamente o script `scripts/comparar_enderecos.py`, utilizando o arquivo atualizado `dados/tratados/clientes_tratados.csv` e os resultados previamente armazenados em `dados/tratados/validacao_ceps.csv`.
+
+A execução regenerou o arquivo `dados/tratados/auditoria_enderecos.csv`, contemplando os 47 clientes.
+
+**Resultados da execução:**
+
+- Clientes analisados: 47.
+- CEPs distintos presentes na base de consultas: 15.
+- Clientes com CEP encontrado: 28.
+- Clientes sem CEP: 13.
+- Clientes com CEP inválido: 3.
+- Clientes com CEP não encontrado: 3.
+- Diferenças textuais entre bairros: 28.
+
+**Classificação inicial dos bairros:**
+
+- Verificar nomenclatura ou detalhamento: 22.
+- Endereço não verificado: 19.
+- Possível conflito de localização: 3.
+- Verificar região Areal: 3.
+
+**Possíveis conflitos identificados:**
+
+- CLI0002: Águas Claras Sul × Taguatinga Norte.
+- CLI0021: Taguatinga Sul × Taguatinga Norte.
+- CLI0036: Taguatinga Sul × Taguatinga Norte.
+
+As diferenças foram registradas para análise, sem substituição automática dos bairros informados ou dos CEPs cadastrados.
+
+A atualização preservou os dados originais e utilizou os resultados já existentes das consultas ao ViaCEP, sem necessidade de novas requisições à API.
+
+**Resultado:** auditoria de endereços regenerada com sucesso, mantendo 47 registros e refletindo a padronização de bairros realizada em 13/11/2026.

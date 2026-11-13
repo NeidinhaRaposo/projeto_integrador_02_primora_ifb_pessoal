@@ -110,3 +110,51 @@ A validação mais detalhada dos dados cadastrais poderá ser realizada em etapa
 **Data:** 06/11/2026.
 
 **Atividades desenvolvidas:** implementação da função de padronização dos telefones, aplicação aos dados cadastrais, ampliação da auditoria, execução do script, conferência da integridade dos registros e documentação técnica dos resultados.
+
+### 10. Revisão e validação dos telefones — 13/11/2026
+
+Foi realizada uma nova conferência dos telefones presentes no arquivo `dados/tratados/clientes_tratados.csv`, após a atualização das regras de padronização dos bairros.
+
+#### 10.1. Conferência dos registros
+
+Os 47 telefones foram listados e examinados, considerando os formatos definidos anteriormente:
+
+- Celulares: `(61) 9XXXX-XXXX`
+- Telefones fixos: `(61) XXXX-XXXX`
+
+A conferência identificou:
+
+| Resultado | Quantidade |
+|---|---:|
+| Clientes analisados | 47 |
+| Telefones celulares | 35 |
+| Telefones fixos | 12 |
+| Telefones ausentes | 0 |
+| Telefones fora do padrão | 0 |
+
+#### 10.2. Validação automatizada
+
+Foi executada uma verificação utilizando Python, Pandas e expressão regular para identificar telefones que não correspondessem aos formatos estabelecidos.
+
+O resultado apresentado pelo terminal foi:
+
+```text
+Telefones fora do padrão: 0
+Nenhum encontrado.
+```
+
+A validação confirmou que todos os 47 registros atendem ao padrão de formatação definido.
+
+#### 10.3. Auditoria e preservação dos dados
+
+A execução atualizada de `scripts/tratamento_dados.py` registrou 25 modificações de telefones.
+
+O arquivo original permaneceu preservado, e as alterações continuaram registradas em `dados/tratados/auditoria_tratamento.csv`.
+
+A auditoria completa passou a conter 91 registros, considerando também as modificações realizadas em bairros, datas de cadastro e CNPJs.
+
+#### 10.4. Conclusão
+
+A padronização e a validação estrutural dos telefones foram concluídas para os 47 registros analisados.
+
+A verificação não comprova a existência, a atividade ou a titularidade das linhas telefônicas.

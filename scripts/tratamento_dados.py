@@ -25,14 +25,39 @@ dados_tratados = dados_originais.copy()
 
 #Define as grafias padronizadas dos bairros identificados no diagnóstico
 padronizacao_bairros = {
+    # Águas Claras
     "aguas claras": "Águas Claras",
     "águas claras": "Águas Claras",
-    "norte (aguas claras)": "Norte (Águas Claras)",
-    "norte (águas claras)": "Norte (Águas Claras)",
-    "sul (aguas claras)": "Sul (Águas Claras)",
-    "sul (águas claras)": "Sul (Águas Claras)",
+    "aguas claras - df": "Águas Claras",
+    "águas claras/df": "Águas Claras",
+
+    # Águas Claras Norte
+    "norte (aguas claras)": "Águas Claras Norte",
+    "norte (águas claras)": "Águas Claras Norte",
+    "águas claras norte": "Águas Claras Norte",
+
+    # Águas Claras Sul
+    "sul (aguas claras)": "Águas Claras Sul",
+    "sul (águas claras)": "Águas Claras Sul",
+    "águas claras sul": "Águas Claras Sul",
+
+    # Taguatinga
     "taguatinga": "Taguatinga",
-    "vicente pires": "Vicente Pires"
+    "taguatinga - df": "Taguatinga",
+    "taguatinga/df": "Taguatinga",
+    "taguatinga sul": "Taguatinga Sul",
+
+    # Vicente Pires
+    "vicente pires": "Vicente Pires",
+    "vicente pires - df": "Vicente Pires",
+    "vte pires": "Vicente Pires",
+    "v. pires": "Vicente Pires",
+
+    # Guará
+    "guara - df": "Guará",
+    "guará": "Guará",
+    "guará i": "Guará I",
+    "guará ii": "Guará II"
 }
 
 #Padroniza a grafia dos bairros conforme as regras definidas
@@ -243,6 +268,39 @@ for indice in dados_originais.index[cnpjs_alterados]:
         "motivo_alteracao": "Padronização do formato do CNPJ"
     })
 
+#Identifica e-mails compartilhados por mais de um cliente
+emails_duplicados = dados_tratados["email"].duplicated(keep=False)
+
+#Identifica e-mails que contêm caracteres não ASCII
+emails_nao_ascii = dados_tratados["email"].fillna("").apply(
+    lambda email: any(ord(caractere) > 127 for caractere in email)
+)
+
+#Cria uma lista independente para auditar inconsistências dos e-mails
+registros_auditoria_emails = []
+
+#Percorre os clientes que apresentam alguma das inconsistências
+for indice in dados_tratados.index[emails_duplicados | emails_nao_ascii]:
+
+    id_cliente = dados_tratados.loc[indice, "id_cliente"]
+    email = dados_tratados.loc[indice, "email"]
+
+    if emails_duplicados.loc[indice]:
+        registros_auditoria_emails.append({
+            "id_cliente": id_cliente,
+            "email": email,
+            "tipo_inconsistencia": "E-mail compartilhado",
+            "observacao": "Endereço utilizado por mais de um cliente"
+        })
+
+    if emails_nao_ascii.loc[indice]:
+        registros_auditoria_emails.append({
+            "id_cliente": id_cliente,
+            "email": email,
+            "tipo_inconsistencia": "Caracteres não ASCII",
+            "observacao": "Verificar compatibilidade do endereço com os sistemas de destino"
+        })
+
 #Converte os registros de auditoria em um DataFrame
 dados_auditoria = pd.DataFrame(registros_auditoria)
 
@@ -279,6 +337,29 @@ dados_auditoria.to_csv(
 
 #Confirma a geração do arquivo de auditoria
 print(f"\nArquivo de auditoria gerado em: {caminho_csv_auditoria}")
+
+#Converte as inconsistências dos e-mails em um DataFrame
+dados_auditoria_emails = pd.DataFrame(
+    registros_auditoria_emails,
+    columns=["id_cliente", "email", "tipo_inconsistencia", "observacao"]
+)
+
+#Define o caminho do arquivo de auditoria dos e-mails
+caminho_csv_auditoria_emails = (
+    pasta_projeto / "dados" / "tratados" / "auditoria_emails.csv"
+)
+
+#Exporta as inconsistências sem modificar os dados originais
+dados_auditoria_emails.to_csv(
+    caminho_csv_auditoria_emails,
+    sep=";",
+    index=False,
+    encoding="utf-8-sig"
+)
+
+#Confirma a geração do arquivo
+print(f"\nArquivo de auditoria dos e-mails gerado em: {caminho_csv_auditoria_emails}")
+print(f"Quantidade de inconsistências de e-mail: {len(dados_auditoria_emails)}")
 
 
 

@@ -1,0 +1,15 @@
+﻿id_cliente;email;tipo_inconsistencia;observacao
+CLI0002;contato@comercialsão.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0004;contato@empóriovalev.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0007;contato@distribuidor.com.br;E-mail compartilhado;Endereço utilizado por mais de um cliente
+CLI0014;contato@depósitosãor.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0018;contato@armazémplana.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0021;contato@distribuidor.com.br;E-mail compartilhado;Endereço utilizado por mais de um cliente
+CLI0022;contato@comercialágu.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0025;contato@empóriodopro.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0029;contato@armazémfazen.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0031;contato@distribuidor.com.br;E-mail compartilhado;Endereço utilizado por mais de um cliente
+CLI0038;contato@empóriochãov.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0039;contato@distribuidor.com.br;E-mail compartilhado;Endereço utilizado por mais de um cliente
+CLI0044;contato@depósitocerr.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino
+CLI0046;contato@armazémboaco.com.br;Caracteres não ASCII;Verificar compatibilidade do endereço com os sistemas de destino

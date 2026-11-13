@@ -75,3 +75,44 @@ Datas não reconhecidas pelo algoritmo são preservadas para investigação, sem
 **Atividade:** implementação, execução, auditoria e validação da padronização das datas cadastrais.
 
 **Resultado:** tratamento concluído e validado, com 24 datas padronizadas e 47 datas válidas.
+
+### 10. Revalidação das datas cadastrais — 13/11/2026
+
+Foi realizada uma nova verificação das datas de cadastro presentes no arquivo `dados/tratados/clientes_tratados.csv`, após a atualização do tratamento dos bairros.
+
+A conferência contemplou os 47 registros de clientes.
+
+#### 10.1. Validação automatizada
+
+Foi executado um teste independente utilizando Python e Pandas, com os seguintes critérios:
+
+- Verificação do formato `AAAA-MM-DD`, conforme a representação de datas da ISO 8601.
+- Conversão utilizando `pd.to_datetime()` com o formato `%Y-%m-%d`.
+- Identificação de valores ausentes, formatos incorretos e datas inexistentes no calendário.
+
+#### 10.2. Resultados
+
+| Verificação | Resultado |
+|---|---:|
+| Datas analisadas | 47 |
+| Datas fora do formato | 0 |
+| Datas inválidas | 0 |
+| Datas válidas | 47 |
+| Datas modificadas pelo tratamento | 24 |
+
+O terminal apresentou o seguinte resultado:
+
+```text
+Datas inválidas: 0
+Nenhuma encontrada.
+```
+
+A execução atualizada do script principal gerou 91 registros de auditoria, considerando as alterações realizadas nos bairros, telefones, datas e CNPJs.
+
+#### 10.3. Conclusão
+
+A revalidação confirmou que todas as 47 datas cadastrais apresentam formato padronizado e correspondem a datas válidas no calendário.
+
+Não foram necessárias alterações adicionais nas regras de tratamento das datas.
+
+A verificação não comprova a veracidade das informações cadastrais fornecidas na origem.

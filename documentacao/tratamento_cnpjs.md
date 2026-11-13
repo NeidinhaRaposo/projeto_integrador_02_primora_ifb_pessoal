@@ -66,3 +66,37 @@ A auditoria registra as modificações de formatação. A validação matemátic
 O arquivo CSV original permanece inalterado.
 
 Os dados padronizados são exportados para `dados/tratados/clientes_tratados.csv`, enquanto as alterações são registradas em `dados/tratados/auditoria_tratamento.csv`.
+
+## 8. Revalidação dos CNPJs — 13/11/2026
+
+Foi realizada uma nova execução do script `scripts/validar_cnpjs.py`, utilizando os dados atualizados de `dados/tratados/clientes_tratados.csv`.
+
+### 8.1. Resultados
+
+| Verificação | Quantidade |
+|---|---:|
+| Clientes analisados | 47 |
+| CNPJs com formatação correta | 47 |
+| CNPJs fora do formato | 0 |
+| CNPJs matematicamente válidos | 0 |
+| CNPJs matematicamente inválidos | 47 |
+| CNPJs com formatação modificada pelo tratamento | 9 |
+
+A execução confirmou os resultados da validação anterior.
+
+### 8.2. Atualização da auditoria
+
+Após a ampliação das regras de padronização dos bairros, a auditoria geral passou a apresentar 91 registros:
+
+- Bairros: 33 alterações.
+- Telefones: 25 alterações.
+- Datas cadastrais: 24 alterações.
+- CNPJs: 9 alterações.
+
+### 8.3. Conclusão
+
+Todos os CNPJs apresentam a máscara de formatação estabelecida, mas nenhum atende à validação matemática dos dígitos verificadores.
+
+Os identificadores foram preservados, sem substituição ou geração de novos números.
+
+A validação matemática permanece documentada separadamente das alterações de formatação.

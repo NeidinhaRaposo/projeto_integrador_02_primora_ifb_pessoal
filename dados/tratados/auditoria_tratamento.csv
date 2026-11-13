@@ -1,16 +1,36 @@
 ﻿id_cliente;campo_alterado;valor_original;valor_tratado;motivo_alteracao
-CLI0002;bairro_informado;Sul (Aguas Claras);Sul (Águas Claras);Padronização de grafia e acentuação do bairro
+CLI0001;bairro_informado;Sul (Águas Claras);Águas Claras Sul;Padronização de grafia e acentuação do bairro
+CLI0002;bairro_informado;Sul (Aguas Claras);Águas Claras Sul;Padronização de grafia e acentuação do bairro
+CLI0003;bairro_informado;Taguatinga - DF;Taguatinga;Padronização de grafia e acentuação do bairro
 CLI0004;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0005;bairro_informado;Taguatinga/DF;Taguatinga;Padronização de grafia e acentuação do bairro
 CLI0007;bairro_informado;TAGUATINGA;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0008;bairro_informado;V. Pires;Vicente Pires;Padronização de grafia e acentuação do bairro
 CLI0009;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0010;bairro_informado;Águas Claras/DF;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0012;bairro_informado;Aguas Claras - DF;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0013;bairro_informado;guara - df;Guará;Padronização de grafia e acentuação do bairro
 CLI0015;bairro_informado;AGUAS CLARAS;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0016;bairro_informado;Vicente Pires - DF;Vicente Pires;Padronização de grafia e acentuação do bairro
+CLI0017;bairro_informado;Vte Pires;Vicente Pires;Padronização de grafia e acentuação do bairro
+CLI0018;bairro_informado;Vte Pires;Vicente Pires;Padronização de grafia e acentuação do bairro
+CLI0020;bairro_informado;Taguatinga - DF;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0021;bairro_informado;taguatinga sul;Taguatinga Sul;Padronização de grafia e acentuação do bairro
 CLI0022;bairro_informado;TAGUATINGA;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0023;bairro_informado;Taguatinga - DF;Taguatinga;Padronização de grafia e acentuação do bairro
+CLI0024;bairro_informado;Sul (Águas Claras);Águas Claras Sul;Padronização de grafia e acentuação do bairro
+CLI0025;bairro_informado;Taguatinga/DF;Taguatinga;Padronização de grafia e acentuação do bairro
 CLI0026;bairro_informado;VICENTE PIRES;Vicente Pires;Padronização de grafia e acentuação do bairro
 CLI0028;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0030;bairro_informado;Norte (Águas Claras);Águas Claras Norte;Padronização de grafia e acentuação do bairro
 CLI0032;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0033;bairro_informado;Vicente Pires - DF;Vicente Pires;Padronização de grafia e acentuação do bairro
+CLI0036;bairro_informado;taguatinga sul;Taguatinga Sul;Padronização de grafia e acentuação do bairro
 CLI0037;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
+CLI0038;bairro_informado;Vte Pires;Vicente Pires;Padronização de grafia e acentuação do bairro
 CLI0039;bairro_informado;aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
-CLI0041;bairro_informado;Norte (Aguas Claras);Norte (Águas Claras);Padronização de grafia e acentuação do bairro
+CLI0041;bairro_informado;Norte (Aguas Claras);Águas Claras Norte;Padronização de grafia e acentuação do bairro
+CLI0044;bairro_informado;Águas Claras/DF;Águas Claras;Padronização de grafia e acentuação do bairro
 CLI0045;bairro_informado;Aguas claras;Águas Claras;Padronização de grafia e acentuação do bairro
 CLI0001;telefone;61970855700;(61) 97085-5700;Padronização do formato do telefone
 CLI0002;telefone;+55 61 95386-2084;(61) 95386-2084;Padronização do formato do telefone
