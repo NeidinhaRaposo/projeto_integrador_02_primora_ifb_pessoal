@@ -133,3 +133,43 @@ Após a alteração, o script foi executado novamente, gerando
 A conferência do cabeçalho confirmou a utilização de ponto e vírgula,
 estabelecendo um padrão único para os cinco arquivos CSV da pasta
 `dados/tratados`.
+
+## Correção da integração entre scripts — 14/11/2026
+
+Durante a revisão das dependências entre os scripts, foi identificado
+que `comparar_enderecos.py` ainda utilizava o separador padrão do
+Pandas para ler `validacao_ceps.csv`.
+
+A leitura foi corrigida com `sep=";"`, acompanhando a padronização
+realizada anteriormente no script `consulta_cep.py`.
+
+Após a correção, `comparar_enderecos.py` foi executado novamente,
+sem erros.
+
+Resultados confirmados:
+- 47 clientes analisados;
+- 15 CEPs consultados;
+- 28 clientes com CEP encontrado;
+- 13 clientes com CEP ausente;
+- 3 clientes com CEP inválido;
+- 3 clientes com CEP não encontrado;
+- 28 diferenças de nomenclatura dos bairros;
+- 3 possíveis conflitos de localização.
+
+O arquivo `auditoria_enderecos.csv` foi gerado novamente.
+
+A integração de leitura entre os dois scripts foi validada.
+
+## Conferência final dos separadores CSV — 14/11/2026
+
+Foi realizada uma inspeção das operações `read_csv` e `to_csv`
+nos cinco scripts do projeto.
+
+A conferência confirmou que todas as operações de leitura e
+gravação utilizam explicitamente o separador `sep=";"`.
+
+Não foram identificadas outras incompatibilidades de separador.
+
+A padronização dos arquivos CSV e das operações de entrada
+e saída dos scripts foi concluída.
+

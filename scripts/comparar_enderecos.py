@@ -10,7 +10,7 @@ arquivo_ceps = pasta_projeto / "dados" / "tratados" / "validacao_ceps.csv"
 
 #Carrega os dados dos clientes e os resultados das consultas
 clientes = pd.read_csv(arquivo_clientes, sep=";", dtype=str)
-validacao_ceps = pd.read_csv(arquivo_ceps, dtype=str)
+validacao_ceps = pd.read_csv(arquivo_ceps, sep=";", dtype=str)
 
 #Exibe a quantidade de registros carregados
 print(f"Clientes carregados: {len(clientes)}")
