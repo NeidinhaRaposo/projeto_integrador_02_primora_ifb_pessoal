@@ -1,16 +1,16 @@
-﻿cep_consultado,servico,status,logradouro,bairro,cidade,uf
-00000000,ViaCEP,invalido,,,,
-71900000,ViaCEP,nao_encontrado,,,,
-71900100,ViaCEP,encontrado,Avenida das Castanheiras,Norte (Águas Claras),Brasília,DF
-71901010,ViaCEP,encontrado,Quadra 301 Rua A Conjunto 1,Norte (Águas Claras),Brasília,DF
-71906500,ViaCEP,encontrado,Avenida Parque Águas Claras,Norte (Águas Claras),Brasília,DF
-71925000,ViaCEP,encontrado,Quadra 205,Sul (Águas Claras),Brasília,DF
-71926750,ViaCEP,encontrado,Rua Baracat,Sul (Águas Claras),Brasília,DF
-71929000,ViaCEP,encontrado,Rua 28,Sul (Águas Claras),Brasília,DF
-71950000,ViaCEP,encontrado,Quadra QS 1,Areal,Brasília,DF
-72006400,ViaCEP,encontrado,Rua Rua 6,Setor Habitacional Vicente Pires,Brasília,DF
-72006530,ViaCEP,encontrado,Rua Rua 6 Chácara 259,Setor Habitacional Vicente Pires,Brasília,DF
-72110010,ViaCEP,encontrado,Quadra QNA 1,Taguatinga Norte,Brasília,DF
-72110800,ViaCEP,nao_encontrado,,,,
-72130010,ViaCEP,encontrado,Quadra QNG 1,Taguatinga Norte,Brasília,DF
-72140010,ViaCEP,encontrado,Quadra QNJ 1,Taguatinga Norte,Brasília,DF
+﻿cep_consultado;servico;status;logradouro;bairro;cidade;uf
+00000000;ViaCEP;invalido;;;;
+71900000;ViaCEP;nao_encontrado;;;;
+71900100;ViaCEP;encontrado;Avenida das Castanheiras;Norte (Águas Claras);Brasília;DF
+71901010;ViaCEP;encontrado;Quadra 301 Rua A Conjunto 1;Norte (Águas Claras);Brasília;DF
+71906500;ViaCEP;encontrado;Avenida Parque Águas Claras;Norte (Águas Claras);Brasília;DF
+71925000;ViaCEP;encontrado;Quadra 205;Sul (Águas Claras);Brasília;DF
+71926750;ViaCEP;encontrado;Rua Baracat;Sul (Águas Claras);Brasília;DF
+71929000;ViaCEP;encontrado;Rua 28;Sul (Águas Claras);Brasília;DF
+71950000;ViaCEP;encontrado;QS 1;Areal;Brasília;DF
+72006400;ViaCEP;encontrado;Rua 6;Setor Habitacional Vicente Pires;Brasília;DF
+72006530;ViaCEP;encontrado;Rua 6 Chácara 259;Setor Habitacional Vicente Pires;Brasília;DF
+72110010;ViaCEP;encontrado;QNA 1;Taguatinga Norte;Brasília;DF
+72110800;ViaCEP;nao_encontrado;;;;
+72130010;ViaCEP;encontrado;QNG 1;Taguatinga Norte;Brasília;DF
+72140010;ViaCEP;encontrado;QNJ 1;Taguatinga Norte;Brasília;DF

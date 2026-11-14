@@ -132,7 +132,7 @@ if __name__ == "__main__":
     arquivo_destino = pasta_destino / "validacao_ceps.csv"
 
     #Grava os resultados sem incluir o índice do Pandas
-    tabela_ceps.to_csv(arquivo_destino, index=False, encoding="utf-8-sig")
+    tabela_ceps.to_csv(arquivo_destino, sep=";", index=False, encoding="utf-8-sig")
 
     #Confirma a criação do arquivo
     print(f"Arquivo de validação criado: {arquivo_destino}")
