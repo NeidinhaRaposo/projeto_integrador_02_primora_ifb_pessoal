@@ -99,7 +99,7 @@ def preparar_clientes(df, vendedores):
         "cep": "cep_normalizado",
         "data_cadastro": "data_cadastro_normalizado"
     })
-        # Remove a pontuação dos CEPs, mantendo somente os dígitos.
+    # Remove a pontuação dos CEPs, mantendo somente os dígitos.
     # Valores ausentes permanecem ausentes.
     clientes["cep_normalizado"] = clientes["cep_normalizado"].str.replace(
         r"\D", "", regex=True
@@ -108,7 +108,7 @@ def preparar_clientes(df, vendedores):
     # CEPs incompletos ou inválidos não são corrigidos automaticamente.
     # A identificação dessas inconsistências permanece nas auditorias.
 
-        # Converte valores ausentes do Pandas para NULL no PostgreSQL.
+    # Converte valores ausentes do Pandas para NULL no PostgreSQL.
     clientes = clientes.astype(object).where(
         pd.notna(clientes), None
     )
