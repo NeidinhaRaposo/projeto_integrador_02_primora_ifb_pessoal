@@ -389,3 +389,53 @@ Foram verificados o carregamento dos dados, a inserção no PostgreSQL, a contag
 **Resultado final:** integração funcional e testes realizados com sucesso em 17/11/2026.
 
 **Observação:** as verificações registradas comprovam os comportamentos testados nesta sessão; não representam uma validação integral de todos os componentes da API ou do projeto.
+
+### 14. Recuperação do ambiente e validação da integração — 20/11/2026
+
+#### Problema identificado
+
+Após a atualização do Linux, a execução de `scripts/integracao_postgresql.py` apresentou o erro `ModuleNotFoundError: No module named 'pandas'`.
+
+A investigação identificou que o ambiente virtual `.venv`, criado originalmente para Python 3.12, passou a executar Python 3.14.4 porque seu link simbólico apontava para `/usr/bin/python3`.
+
+Também foram identificadas falhas ao tentar utilizar `pip` e `ensurepip` com o interpretador incorreto.
+
+#### Correção do ambiente virtual
+
+Foi confirmada a presença das bibliotecas Pandas, NumPy, pip e Psycopg em `.venv/lib/python3.12/site-packages/`.
+
+O link simbólico foi corrigido com:
+
+    ln -sfn /usr/bin/python3.12 .venv/bin/python3
+
+Após a correção, o ambiente voltou a utilizar Python 3.12.3, e a importação do Pandas 3.1.0 foi validada com sucesso.
+
+#### Recuperação da autenticação PostgreSQL
+
+A primeira tentativa de integração apresentou o erro `fe_sendauth: no password supplied`.
+
+Foi identificado que a variável de ambiente `PRIMORA_DB_PASSWORD` não estava definida na sessão.
+
+A autenticação foi testada com sucesso após o fornecimento da senha.
+
+Para permitir conexões futuras sem repetir esse procedimento, foi criado o arquivo `~/.pgpass`, fora dos repositórios do projeto, com permissão `600`.
+
+A conexão foi validada sem a variável `PRIMORA_DB_PASSWORD`, utilizando o comando `psql` e, posteriormente, o próprio script Python.
+
+#### Resultado dos testes
+
+A execução final apresentou:
+
+    Clientes carregados: 47
+    Conexão com PostgreSQL estabelecida com sucesso.
+    Clientes inseridos no PostgreSQL: 0
+    Integração concluída com sucesso.
+
+O resultado confirmou que os clientes já estavam cadastrados e que a reexecução não gerou duplicações.
+
+O aviso de incompatibilidade de collation entre as versões 2.39 e 2.43 permaneceu registrado para avaliação posterior, sem impedir as operações realizadas.
+
+#### Situação final
+
+Ambiente virtual recuperado, autenticação PostgreSQL configurada por meio de `~/.pgpass` e integração validada com sucesso em 20/11/2026.
+
