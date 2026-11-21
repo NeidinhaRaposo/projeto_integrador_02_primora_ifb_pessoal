@@ -24,6 +24,8 @@ O **Projeto Integrador Primora** tem como objetivo desenvolver uma solução par
 
 Este repositório é utilizado para o desenvolvimento e a validação das rotinas de processamento de dados, preservando os arquivos originais e registrando as alterações realizadas.
 
+A etapa de ETL foi implementada, documentada e integrada ao PostgreSQL.
+
 ---
 
 ## 🛠️ Tecnologias utilizadas
@@ -32,9 +34,10 @@ Este repositório é utilizado para o desenvolvimento e a validação das rotina
 |---|---|
 | 🐍 **Python** | Desenvolvimento das rotinas de processamento e validação |
 | 🐼 **Pandas** | Leitura, análise e tratamento dos dados |
-| 🐘 **PostgreSQL** | Integração com banco de dados — prevista |
-| 🌐 **Django** | Integração com API — prevista |
+| 🐘 **PostgreSQL** | Armazenamento dos dados tratados — integração concluída |
+| 🌐 **Django** | Integração com API REST — etapa da equipe |
 | 📍 **ViaCEP** | Consulta e conferência de informações de endereços |
+| 🧪 **unittest** | Execução dos testes automatizados |
 | 🔧 **Git** | Controle de versões |
 
 ---
@@ -58,10 +61,19 @@ Este repositório é utilizado para o desenvolvimento e a validação das rotina
 │   ├── tratamento_dados.py
 │   ├── validar_cnpjs.py
 │   ├── consulta_cep.py
-│   └── comparar_enderecos.py
+│   ├── comparar_enderecos.py
+│   └── integracao_postgresql.py
+│
+├── 📂 testes
+│   ├── test_bairros.py
+│   ├── test_telefones.py
+│   ├── test_datas.py
+│   ├── test_cnpjs.py
+│   └── test_ceps.py
 │
 ├── 📂 documentacao
-│   └── Documentos técnicos de análise e validação
+│   └── Documentos técnicos de análise, validação,
+│       modelagem, integração e testes
 │
 ├── README.md
 └── requirements.txt
@@ -117,9 +129,47 @@ Na revisão realizada em **13/11/2026**, foram identificados:
 
 ---
 
+## 🐘 Integração com PostgreSQL
+
+A integração dos dados tratados com o PostgreSQL foi implementada e validada.
+
+**Resultados:**
+
+- 47 clientes inseridos na carga inicial.
+- Execuções posteriores sem novas inserções duplicadas.
+- Modelagem do banco documentada.
+- Procedimentos de integração registrados na documentação técnica.
+
+---
+
+## 🧪 Testes automatizados
+
+Foram implementados **26 testes automatizados**, organizados por funcionalidade.
+
+| Funcionalidade | Quantidade |
+|---|---:|
+| 🏘️ Bairros | 4 |
+| 📱 Telefones | 5 |
+| 📅 Datas | 7 |
+| 🪪 CNPJs | 5 |
+| 📍 CEPs | 5 |
+| **Total** | **26** |
+
+**Resultado:** todos os testes executados foram aprovados.
+
+Os testes de CEP utilizam simulações da API ViaCEP, evitando requisições externas durante sua execução.
+
+### ▶️ Executar os testes
+
+```bash
+python -m unittest discover -s testes -p "test_*.py" -v
+```
+
+---
+
 ## 📚 Documentação técnica
 
-Os procedimentos de análise, tratamento e validação estão registrados na pasta `documentacao`.
+Os procedimentos de análise, tratamento, validação, integração e testes estão registrados na pasta `documentacao`.
 
 | Documento | Conteúdo |
 |---|---|
@@ -132,6 +182,10 @@ Os procedimentos de análise, tratamento e validação estão registrados na pas
 | 📍 [Validação de CEPs](documentacao/validacao_ceps.md) | Consultas e verificações de CEP |
 | 🗂️ [Validação de campos cadastrais](documentacao/validacao_campos_cadastrais.md) | Conferência dos demais campos |
 | 🧪 [Testes e validação final](documentacao/testes_validacao_final.md) | Registro dos testes e verificações |
+| 🧪 [Testes automatizados](documentacao/testes_automatizados.md) | Documentação dos 26 testes |
+| 🐘 [Integração PostgreSQL](documentacao/integracao_postgresql.md) | Implementação e validação da integração |
+| 🗃️ [Modelagem do banco](documentacao/modelagem_banco.md) | Estrutura e decisões de modelagem |
+| 📊 [Relatório técnico do ETL](documentacao/relatorio_tecnico_etl.md) | Consolidação do desenvolvimento e das decisões técnicas |
 
 ---
 
@@ -151,22 +205,41 @@ python scripts/tratamento_dados.py
 python scripts/validar_cnpjs.py
 ```
 
-**3. Comparação dos endereços**
+**3. Consulta de CEPs**
+
+```bash
+python scripts/consulta_cep.py
+```
+
+**4. Comparação dos endereços**
 
 ```bash
 python scripts/comparar_enderecos.py
 ```
 
+**5. Testes automatizados**
+
+```bash
+python -m unittest discover -s testes -p "test_*.py" -v
+```
+
 As dependências estão relacionadas no arquivo `requirements.txt`.
+
+A integração com PostgreSQL possui documentação específica sobre sua configuração e execução.
 
 ---
 
-## 🚀 Próximas etapas
+## 🚀 Situação do desenvolvimento
 
-- [ ] Integração dos dados tratados com PostgreSQL.
-- [ ] Integração com a API desenvolvida em Django.
-- [ ] Implementação e execução dos testes necessários.
-- [ ] Revisão final da documentação técnica.
+- [x] Tratamento e padronização dos dados.
+- [x] Validação de CEPs, CNPJs e demais campos cadastrais.
+- [x] Geração dos arquivos de auditoria.
+- [x] Integração dos dados tratados com PostgreSQL.
+- [x] Modelagem do banco de dados.
+- [x] Implementação e execução de 26 testes automatizados.
+- [x] Documentação técnica do ETL.
+- [x] Relatório técnico do ETL.
+- [ ] Integração com a API desenvolvida em Django — etapa da equipe.
 - [ ] Preparação da apresentação final.
 
 ---
