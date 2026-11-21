@@ -164,3 +164,44 @@ OK
 ```
 
 **Conclusão:** reorganização concluída com sucesso, mantendo os 21 testes automatizados, sem duplicações ou falhas.
+
+## 10. Testes automatizados de consulta e validação de CEPs
+
+**Data:** 21/11/2026  
+**Arquivo:** `testes/test_ceps.py`  
+**Módulo testado:** `scripts/consulta_cep.py`
+
+### 10.1. Objetivo
+
+Validar o funcionamento das rotinas de consulta e validação de CEPs, utilizando simulações de respostas da API ViaCEP para evitar dependência de conexão com a internet durante os testes.
+
+### 10.2. Testes implementados
+
+Foram criados cinco testes automatizados:
+
+1. `test_cep_incompleto`: verifica a rejeição de CEPs com menos de oito dígitos.
+2. `test_cep_zerado`: verifica a rejeição de CEPs compostos exclusivamente por zeros.
+3. `test_cep_valido`: verifica a remoção da pontuação e o encaminhamento do CEP normalizado para consulta.
+4. `test_cep_nao_encontrado`: simula uma resposta da API indicando que o CEP não foi encontrado.
+5. `test_cep_encontrado`: simula uma consulta bem-sucedida e verifica os dados retornados.
+
+### 10.3. Execução
+
+Comando utilizado:
+
+`python -m unittest testes.test_ceps -v`
+
+**Resultado:** 5 testes executados, todos aprovados.
+
+**Tempo de execução:** 0,003 segundo.
+
+### 10.4. Resultado geral
+
+O projeto passa a contar com **26 testes automatizados aprovados**, distribuídos entre as funcionalidades de bairros, telefones, datas, CNPJs e CEPs.
+
+As respostas da API foram simuladas utilizando `unittest.mock`, sem realizar requisições externas durante a execução dos testes.
+
+### 10.5. Conclusão
+
+Os cinco cenários testados apresentaram os resultados esperados. A implementação dos testes foi concluída sem necessidade de alterações no módulo original de consulta de CEPs.
+
