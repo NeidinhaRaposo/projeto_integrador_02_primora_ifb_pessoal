@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="252" viewBox="0 0 1080 252" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Carteira da Distribuidora Vetor</title><desc id="descricao">Tulipa sobre o título do estágio supervisionado individual. Faculdade São Francisco de Assis.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>
+<defs><linearGradient id="fundo" x2="1" y2="0.4"><stop stop-color="#0d3049"/><stop offset="1" stop-color="#095756"/></linearGradient></defs>
+<rect x="0" y="0" width="1080" height="252" fill="url(#fundo)" rx="18" />
+<g transform="" opacity=".55">
+<path d="M 1 58 C 108 45 105 203 218 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 81 C 108 68 105 223 253 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 104 C 108 91 105 243 288 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 127 C 108 114 105 263 323 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 150 C 108 137 105 283 358 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="40" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="40" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="40" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="51" r="1.6" fill="#6db6ad"/>
+</g>
+<g transform="translate(1080 252) rotate(180)" opacity=".55">
+<path d="M 1 58 C 108 45 105 203 218 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 81 C 108 68 105 223 253 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 104 C 108 91 105 243 288 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 127 C 108 114 105 263 323 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M 1 150 C 108 137 105 283 358 251" fill="none" stroke="#42908e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="40" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="40" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="40" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="56" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="72" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="88" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="104" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="120" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="136" cy="51" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="25" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="38" r="1.6" fill="#6db6ad"/>
+<circle cx="152" cy="51" r="1.6" fill="#6db6ad"/>
+</g>
+<circle cx="417" cy="63" r="3" fill="#fa9cb2"/>
+<circle cx="663" cy="63" r="3" fill="#fa9cb2"/>
+<path d="M425 63 h68 M587 63 h68" fill="none" stroke="#63aaa7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(540 57)"><path d="M0 40 V0" stroke="#97debd" stroke-width="4"/><path fill="#80d2ac" d="M0 42Q-26 40 -35 14Q-8 15 0 42"/><path fill="#b6e9ce" d="M0 42Q29 38 35 11Q8 14 0 42"/><path fill="#ffb8c7" d="M-17 -8Q-17 -22 0 -36Q17 -22 17 -8L0 9Z"/><path fill="#fa779e" d="M-29 -27Q6 -19 12 12Q-30 21 -29 -27"/><path fill="#eb4e80" d="M29 -27Q1 -23 -12 12Q29 21 29 -27"/></g>
+<text x="540" y="134" font-size="16" letter-spacing="3" fill="#abebe1" font-weight="700" text-anchor="middle">ESTÁGIO SUPERVISIONADO INDIVIDUAL</text>
+<text x="540" y="187" font-size="46" letter-spacing="-1" fill="white" font-weight="700" text-anchor="middle">Carteira da Distribuidora Vetor</text>
+<text x="540" y="224" font-size="21" letter-spacing="0" fill="#dbf4f3" font-weight="400" text-anchor="middle">Faculdade São Francisco de Assis</text>
+</svg>

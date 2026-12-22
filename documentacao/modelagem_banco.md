@@ -1,10 +1,21 @@
-# Modelo de dados individual
+# 🌷 Modelo de dados da carteira
 
-A migração `carteira/migrations/0001_origem_e_carteira.py` cria as cinco entidades de negócio. Os tipos físicos abaixo representam o destino PostgreSQL. O catálogo desse servidor ainda precisa de conferência. Autenticação, tokens e sessões usam tabelas do framework.
+[Voltar ao README](../README.md#modelagem) · [Fluxo de integração](integracao_estagio.md) · [Validação em PostgreSQL](retomada_postgresql.md)
+
+A migração `carteira/migrations/0001_origem_e_carteira.py` cria as cinco entidades de negócio. Os tipos físicos abaixo representam o destino PostgreSQL. Autenticação, tokens e sessões usam tabelas do framework.
 
 ## MER
 
-```mermaid
+### Modelo entidade-relacionamento
+
+[![MER da carteira comercial e da trilha do ETL](visual/mer.svg)](visual/mer.svg)
+
+Cada vendedor pode atender vários clientes. Cada cliente tem um responsável. As linhas tracejadas indicam correspondência pelo código de origem. Clientes cadastrados pela API podem não possuir um original. Uma exclusão pode deixar evidências históricas. Somente a relação vendedor–cliente possui chave estrangeira.
+
+<details>
+<summary>Consultar a definição do MER em Mermaid</summary>
+
+```text
 flowchart LR
     V[Vendedor] -->|"atende de zero a muitos"| C[Cliente]
     O[Cliente original] -.->|"mesmo código quando importado"| C
@@ -12,11 +23,27 @@ flowchart LR
     O -.->|"zero ou mais alertas"| I[Inconsistência]
 ```
 
-Cada cliente possui exatamente um responsável. Os traços descontínuos representam associações pelo código da origem. Clientes cadastrados pela API podem não possuir um original. Um cadastro removido pode deixar evidências históricas. Somente a relação vendedor–cliente possui chave estrangeira.
+</details>
+
+---
 
 ## DER
 
-```mermaid
+### Diagrama entidade-relacionamento
+
+[![DER do esquema individual previsto para PostgreSQL](visual/der.svg)](visual/der.svg)
+
+| Símbolo | Significado |
+|---|---|
+| PK | Chave primária da tabela |
+| FK | Chave estrangeira que vincula a ficha a um vendedor |
+| UK | Código único no conjunto de originais |
+| `*` | Campo que admite valor nulo |
+
+<details>
+<summary>Consultar a definição do DER em Mermaid</summary>
+
+```text
 erDiagram
     carteira_vendedor ||--o{ carteira_cliente : atende
     carteira_vendedor {
@@ -61,6 +88,13 @@ erDiagram
     }
 ```
 
-PK é chave primária, FK é estrangeira e UK indica unicidade. Os comprimentos aparecem nos atributos varchar. Somente os campos marcados admitem nulo. O código textual identifica a ficha na API e na base. A exclusão do vendedor vinculado é restrita por RESTRICT. A chave geográfica é recalculada em Cliente.save e não é pública. As edições de bairro devem passar pelo método save. Alterações em massa com update não o executam.
+</details>
 
-O modelo da aplicação tem 30 colunas nas cinco tabelas. Na tabela histórica de auditoria, a data é a da gravação. A sugestão de bairro de uma inconsistência é evidência de comparação e não altera a ficha. Não usar as tabelas de outros projetos para esta migração.
+### Regras de integridade
+
+- O código textual identifica a ficha do cliente na API e no banco. A exclusão de um vendedor com clientes é restrita por `RESTRICT`.
+- A chave geográfica é recalculada em `Cliente.save` e não é pública. Edições de bairro precisam passar por esse método. Alterações em massa com `update` não o executam.
+- As cinco tabelas totalizam 30 colunas. Os números em `varchar` indicam comprimentos máximos. A tabela de auditoria registra a data de gravação.
+- Uma sugestão de bairro no histórico de inconsistências preserva a referência de comparação. Ela não altera a ficha automaticamente.
+
+A aplicação individual exige base dedicada. O catálogo físico do PostgreSQL ainda precisa ser conferido no computador pessoal.

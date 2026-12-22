@@ -134,3 +134,16 @@ Esta é a fotografia anterior ao commit. Os 51 arquivos modificados ou novos dev
 - `documentacao/validacao_emails.md`
 
 Mensagem sugerida para a autora — **Conclui a implementação individual do estágio com ETL, API Django, testes e roteiro PostgreSQL**.
+
+## 22/12/2026 — 22 · Finalização visual e editorial
+
+A revisão partiu da árvore pessoal limpa na revisão a7e7195. Consultei somente a abertura do README oficial como referência estética para tulipa, centralização, badges e divisórias. Redigi o texto da aplicação individual a partir dos materiais do estágio. Mantive Neidiman Raposo Lima como única autora humana e a Faculdade São Francisco de Assis como instituição. A seção de autoria explicita a assistência substancial do Codex.
+
+- **README.md** — capa, faixa de tecnologias, sumário com navegação, objetivos, funcionalidades, arquitetura, fluxo ETL, diretórios, modelos, rotas, instalação, execução e resultados. O índice dá acesso aos 20 documentos Markdown da pasta.
+- **documentacao/modelagem_banco.md** — reorganização da leitura, imagens vetoriais ampliáveis e definições Mermaid preservadas em seções recolhíveis. Os diagramas exibidos são arquivos locais, sem depender de serviço de geração externo.
+- **documentacao/visual/** — criação de capa.svg, tecnologias.svg, mer.svg e der.svg. A paleta segue o relatório individual. As ilustrações e badges foram preparados com assistência do Codex.
+- **Relatório** — renderizei decisoes_etl.pdf em uma página com Windows.Data.Pdf. A ligação inicial de AsTask falhou e foi corrigida selecionando a sobrecarga IAsyncAction. Conferi título, identificação, texto, acentos e rodapé sem cortes. O PDF permaneceu inalterado.
+- **Revisão gráfica** — após bloqueio do navegador pelo sandbox, a renderização local autorizada no Chrome sem janela permitiu inspecionar as quatro imagens. Conferi os cinco modelos, os nomes das 30 colunas e a legibilidade das chaves. As imagens transitórias ficaram em área ignorada. Não houve pré-visualização no GitHub remoto.
+- **Navegação** — conferência de caminhos e fragmentos nos 21 Markdown por leitura local, incluindo links HTML e imagens. As 97 referências internas foram resolvidas. Os endereços externos e do servidor local ficaram fora dessa verificação.
+
+Os resultados de 26 testes de ETL e 21 da aplicação foram preservados como evidência anterior. A validação PostgreSQL segue pendente. Não executei testes funcionais, não instalei dependências e não alterei código-fonte. A revisão não inclui commit ou push.

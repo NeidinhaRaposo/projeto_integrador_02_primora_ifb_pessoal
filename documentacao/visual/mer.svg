@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Modelo entidade-relacionamento</title><desc id="descricao">Um vendedor atende zero ou mais clientes. O código da origem associa o cliente ao original, às mudanças e às inconsistências.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>
+<rect x="0" y="0" width="1040" height="390" fill="#f2f7f8" rx="15" />
+<rect x="33" y="66" width="250" height="85" fill="#dce7eb" rx="12" />
+<rect x="32" y="62" width="250" height="85" fill="#0d3549" rx="12" />
+<text x="157" y="97" font-size="22" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">Vendedor</text>
+<text x="157" y="124" font-size="16" letter-spacing="0" fill="#e1f5f4" font-weight="400" text-anchor="middle">Responsável comercial</text>
+<rect x="396" y="66" width="250" height="85" fill="#dce7eb" rx="12" />
+<rect x="395" y="62" width="250" height="85" fill="#0d3549" rx="12" />
+<text x="520" y="97" font-size="22" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">Cliente</text>
+<text x="520" y="124" font-size="16" letter-spacing="0" fill="#e1f5f4" font-weight="400" text-anchor="middle">Cadastro ativo</text>
+<rect x="396" y="259" width="250" height="85" fill="#dce7eb" rx="12" />
+<rect x="395" y="255" width="250" height="85" fill="#06665f" rx="12" />
+<text x="520" y="290" font-size="22" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">Cliente original</text>
+<text x="520" y="317" font-size="16" letter-spacing="0" fill="#e1f5f4" font-weight="400" text-anchor="middle">Primeira versão do CSV</text>
+<rect x="759" y="126" width="250" height="85" fill="#dce7eb" rx="12" />
+<rect x="758" y="122" width="250" height="85" fill="#06665f" rx="12" />
+<text x="883" y="157" font-size="22" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">Auditoria</text>
+<text x="883" y="184" font-size="16" letter-spacing="0" fill="#e1f5f4" font-weight="400" text-anchor="middle">Transformações aplicadas</text>
+<rect x="759" y="259" width="250" height="85" fill="#dce7eb" rx="12" />
+<rect x="758" y="255" width="250" height="85" fill="#06665f" rx="12" />
+<text x="883" y="290" font-size="22" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">Inconsistência</text>
+<text x="883" y="317" font-size="16" letter-spacing="0" fill="#e1f5f4" font-weight="400" text-anchor="middle">Ocorrências para revisão</text>
+<path d="M282 105 H395" fill="none" stroke="#0d3549" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="298" y="93" font-size="18" letter-spacing="0" fill="#0d3549" font-weight="700" text-anchor="start">1</text>
+<text x="380" y="93" font-size="18" letter-spacing="0" fill="#0d3549" font-weight="700" text-anchor="end">0..N</text>
+<text x="338" y="131" font-size="17" letter-spacing="0" fill="#0d3549" font-weight="500" text-anchor="middle">atende</text>
+<path d="M520 147 V255 M645 297 H758 M693 297 V165 H758" fill="none" stroke="#06665f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="693" cy="297" r="4" fill="#06665f"/>
+<text x="536" y="179" font-size="16" letter-spacing="0" fill="#06665f" font-weight="600" text-anchor="start">0..1</text>
+<text x="536" y="243" font-size="16" letter-spacing="0" fill="#06665f" font-weight="600" text-anchor="start">0..1</text>
+<text x="747" y="151" font-size="16" letter-spacing="0" fill="#06665f" font-weight="600" text-anchor="end">0..N</text>
+<text x="747" y="284" font-size="16" letter-spacing="0" fill="#06665f" font-weight="600" text-anchor="end">0..N</text>
+<text x="40" y="225" font-size="15" letter-spacing="2" fill="#445f70" font-weight="700" text-anchor="start">COMO LER</text>
+<path d="M40 253 h44" fill="none" stroke="#0d3549" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="97" y="259" font-size="18" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Chave estrangeira</text>
+<path d="M40 286 h44" fill="none" stroke="#06665f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="97" y="292" font-size="18" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Mesmo código de origem</text>
+<text x="40" y="331" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="start">N = vários registros</text>
+</svg>

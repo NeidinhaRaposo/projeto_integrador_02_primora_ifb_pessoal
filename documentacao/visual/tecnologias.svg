@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="48" viewBox="0 0 920 48" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Tecnologias do projeto</title><desc id="descricao">Python 3.14, pandas, Django, Django REST Framework, PostgreSQL e OpenAPI.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>
+<rect x="0" y="3" width="154" height="42" fill="#285b91" rx="8" />
+<text x="77.0" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">Python 3.14</text>
+<rect x="166" y="3" width="119" height="42" fill="#463781" rx="8" />
+<text x="225.5" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">pandas</text>
+<rect x="297" y="3" width="118" height="42" fill="#126348" rx="8" />
+<text x="356.0" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">Django</text>
+<rect x="427" y="3" width="166" height="42" fill="#a12e50" rx="8" />
+<text x="510.0" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">Django REST</text>
+<rect x="605" y="3" width="168" height="42" fill="#265578" rx="8" />
+<text x="689.0" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">PostgreSQL</text>
+<rect x="785" y="3" width="135" height="42" fill="#166765" rx="8" />
+<text x="852.5" y="31" font-size="19" letter-spacing="0" fill="white" font-weight="650" text-anchor="middle">OpenAPI</text>
+</svg>

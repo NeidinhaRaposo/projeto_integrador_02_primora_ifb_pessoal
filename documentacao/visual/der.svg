@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="926" viewBox="0 0 1040 926" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Diagrama entidade-relacionamento</title><desc id="descricao">Cinco tabelas e trinta colunas da carteira individual. A única chave estrangeira liga cliente a vendedor.</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>
+<rect x="0" y="0" width="1040" height="926" fill="#f1f6f8" rx="16" />
+<text x="30" y="42" font-size="16" letter-spacing="2" fill="#0d3549" font-weight="700" text-anchor="start">CADASTRO COMERCIAL</text>
+<text x="538" y="42" font-size="16" letter-spacing="2" fill="#06665f" font-weight="700" text-anchor="start">HISTÓRICO DO ETL</text>
+<rect x="28" y="64" width="472" height="114" fill="white" rx="10" stroke="#cadbe0"/>
+<rect x="28" y="64" width="472" height="46" fill="#0d3549" rx="10" />
+<rect x="28" y="96" width="472" height="14" fill="#0d3549" rx="0" />
+<text x="44" y="94" font-size="20" letter-spacing="0" fill="white" font-weight="650" text-anchor="start">carteira_vendedor</text>
+<text x="43" y="133" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id_vendedor</text>
+<text x="478" y="133" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">bigint</text>
+<rect x="302" y="115" width="39" height="24" fill="#06665f" rx="5" />
+<text x="321.5" y="132" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">PK</text>
+<path d="M40 144 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="167" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">nome_vendedor</text>
+<text x="478" y="167" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(150)</text>
+<rect x="28" y="275" width="472" height="386" fill="white" rx="10" stroke="#cadbe0"/>
+<rect x="28" y="275" width="472" height="46" fill="#0d3549" rx="10" />
+<rect x="28" y="307" width="472" height="14" fill="#0d3549" rx="0" />
+<text x="44" y="305" font-size="20" letter-spacing="0" fill="white" font-weight="650" text-anchor="start">carteira_cliente</text>
+<text x="43" y="344" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id_cliente</text>
+<text x="478" y="344" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(20)</text>
+<rect x="302" y="326" width="39" height="24" fill="#06665f" rx="5" />
+<text x="321.5" y="343" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">PK</text>
+<path d="M40 355 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="378" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">vendedor_id</text>
+<text x="478" y="378" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">bigint</text>
+<rect x="302" y="360" width="39" height="24" fill="#ac335e" rx="5" />
+<text x="321.5" y="377" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">FK</text>
+<path d="M40 389 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="412" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">razao_social</text>
+<text x="478" y="412" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(255)</text>
+<path d="M40 423 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="446" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">data_cadastro_normalizado</text>
+<text x="478" y="446" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">date</text>
+<path d="M40 457 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="480" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">cnpj_normalizado</text>
+<text x="478" y="480" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(14)</text>
+<path d="M40 491 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="514" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">email</text>
+<text x="478" y="514" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(254) *</text>
+<path d="M40 525 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="548" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">telefone_normalizado</text>
+<text x="478" y="548" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(32) *</text>
+<path d="M40 559 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="582" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">cep_normalizado</text>
+<text x="478" y="582" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(8) *</text>
+<path d="M40 593 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="616" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">bairro_normalizado</text>
+<text x="478" y="616" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(160) *</text>
+<path d="M40 627 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="43" y="650" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">chave_bairro</text>
+<text x="478" y="650" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text</text>
+<rect x="538" y="64" width="472" height="182" fill="white" rx="10" stroke="#cadbe0"/>
+<rect x="538" y="64" width="472" height="46" fill="#06665f" rx="10" />
+<rect x="538" y="96" width="472" height="14" fill="#06665f" rx="0" />
+<text x="554" y="94" font-size="20" letter-spacing="0" fill="white" font-weight="650" text-anchor="start">carteira_clienteoriginal</text>
+<text x="553" y="133" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id</text>
+<text x="988" y="133" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">bigint</text>
+<rect x="812" y="115" width="39" height="24" fill="#06665f" rx="5" />
+<text x="831.5" y="132" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">PK</text>
+<path d="M550 144 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="167" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id_cliente</text>
+<text x="988" y="167" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(20)</text>
+<rect x="812" y="149" width="39" height="24" fill="#06665f" rx="5" />
+<text x="831.5" y="166" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">UK</text>
+<path d="M550 178 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="201" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">dados_originais</text>
+<text x="988" y="201" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">jsonb</text>
+<path d="M550 212 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="235" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">data_importacao</text>
+<text x="988" y="235" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">timestamptz</text>
+<rect x="538" y="268" width="472" height="284" fill="white" rx="10" stroke="#cadbe0"/>
+<rect x="538" y="268" width="472" height="46" fill="#06665f" rx="10" />
+<rect x="538" y="300" width="472" height="14" fill="#06665f" rx="0" />
+<text x="554" y="298" font-size="20" letter-spacing="0" fill="white" font-weight="650" text-anchor="start">carteira_auditoria</text>
+<text x="553" y="337" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id</text>
+<text x="988" y="337" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">bigint</text>
+<rect x="812" y="319" width="39" height="24" fill="#06665f" rx="5" />
+<text x="831.5" y="336" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">PK</text>
+<path d="M550 348 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="371" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id_cliente</text>
+<text x="988" y="371" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(20)</text>
+<path d="M550 382 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="405" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">campo_alterado</text>
+<text x="988" y="405" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(64)</text>
+<path d="M550 416 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="439" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">motivo_alteracao</text>
+<text x="988" y="439" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text</text>
+<path d="M550 450 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="473" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">valor_original</text>
+<text x="988" y="473" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text *</text>
+<path d="M550 484 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="507" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">valor_tratado</text>
+<text x="988" y="507" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text *</text>
+<path d="M550 518 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="541" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">data_registro</text>
+<text x="988" y="541" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">timestamptz *</text>
+<rect x="538" y="572" width="472" height="284" fill="white" rx="10" stroke="#cadbe0"/>
+<rect x="538" y="572" width="472" height="46" fill="#06665f" rx="10" />
+<rect x="538" y="604" width="472" height="14" fill="#06665f" rx="0" />
+<text x="554" y="602" font-size="20" letter-spacing="0" fill="white" font-weight="650" text-anchor="start">carteira_inconsistencia</text>
+<text x="553" y="641" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id</text>
+<text x="988" y="641" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">bigint</text>
+<rect x="812" y="623" width="39" height="24" fill="#06665f" rx="5" />
+<text x="831.5" y="640" font-size="14" letter-spacing="0" fill="white" font-weight="700" text-anchor="middle">PK</text>
+<path d="M550 652 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="675" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">id_cliente</text>
+<text x="988" y="675" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(20)</text>
+<path d="M550 686 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="709" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">campo</text>
+<text x="988" y="709" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">varchar(100)</text>
+<path d="M550 720 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="743" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">valor_original</text>
+<text x="988" y="743" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text *</text>
+<path d="M550 754 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="777" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">valor_tratado</text>
+<text x="988" y="777" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text *</text>
+<path d="M550 788 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="811" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">tipo_inconsistencia</text>
+<text x="988" y="811" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">text</text>
+<path d="M550 822 h448" fill="none" stroke="#e0e9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="553" y="845" font-size="17" letter-spacing="0" fill="#183547" font-weight="500" text-anchor="start">data_registro</text>
+<text x="988" y="845" font-size="16" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="end">timestamptz</text>
+<path d="M85 178 V275 M73 192 H97 M73 198 H97 M72 275 L85 253 L98 275" fill="none" stroke="#0d3549" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="85" cy="245" r="6" fill="#0d3549"/>
+<circle cx="85" cy="245" r="4" fill="#f1f6f8"/>
+<text x="117" y="222" font-size="17" letter-spacing="0" fill="#0d3549" font-weight="600" text-anchor="start">Um vendedor atende de zero a muitos</text>
+<text x="117" y="246" font-size="17" letter-spacing="0" fill="#0d3549" font-weight="600" text-anchor="start">clientes por meio de vendedor_id.</text>
+<text x="39" y="711" font-size="15" letter-spacing="2" fill="#445f70" font-weight="700" text-anchor="start">LEGENDA</text>
+<text x="39" y="746" font-size="17" letter-spacing="0" fill="#06665f" font-weight="700" text-anchor="start">PK</text>
+<text x="87" y="746" font-size="17" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Chave primária</text>
+<text x="39" y="778" font-size="17" letter-spacing="0" fill="#ac335e" font-weight="700" text-anchor="start">FK</text>
+<text x="87" y="778" font-size="17" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Chave estrangeira</text>
+<text x="39" y="810" font-size="17" letter-spacing="0" fill="#06665f" font-weight="700" text-anchor="start">UK</text>
+<text x="87" y="810" font-size="17" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Valor único</text>
+<text x="39" y="842" font-size="17" letter-spacing="0" fill="#06665f" font-weight="700" text-anchor="start">*</text>
+<text x="87" y="842" font-size="17" letter-spacing="0" fill="#183547" font-weight="400" text-anchor="start">Aceita valor nulo</text>
+<text x="30" y="893" font-size="17" letter-spacing="0" fill="#445f70" font-weight="400" text-anchor="start">Os registros históricos usam o código textual id_cliente, sem vínculo obrigatório com uma ficha ativa.</text>
+</svg>
