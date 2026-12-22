@@ -1,150 +1,66 @@
-# Modelagem do Banco de Dados — Primora
+# Modelo de dados individual
 
-**Data:** 20/11/2026  
-**Banco de dados:** PostgreSQL — `primora_db`
+A migração `carteira/migrations/0001_origem_e_carteira.py` cria as cinco entidades de negócio. Os tipos físicos abaixo representam o destino PostgreSQL. O catálogo desse servidor ainda precisa de conferência. Autenticação, tokens e sessões usam tabelas do framework.
 
-## 1. Objetivo
-
-Documentar o Modelo Entidade-Relacionamento (MER) e o Diagrama Entidade-Relacionamento (DER) do Projeto Integrador Primora, conforme solicitado pelo professor.
-
-A modelagem apresentada considera as duas entidades de negócio identificadas no banco PostgreSQL: `vendas_vendedor` e `vendas_cliente`.
-
-As tabelas internas do Django, relacionadas à autenticação, às permissões, às sessões e à administração, não fazem parte do modelo de negócio apresentado.
-
-## 2. MER — Modelo Entidade-Relacionamento
-
-### Entidade: Vendedor
-
-Representa os vendedores responsáveis pelo atendimento aos clientes.
-
-| Atributo | Descrição |
-|---|---|
-| `id_vendedor` | Identificador único do vendedor. |
-| `nome_vendedor` | Nome do vendedor. |
-
-**Identificador:** `id_vendedor`.
-
-### Entidade: Cliente
-
-Representa os clientes cadastrados no sistema.
-
-| Atributo | Descrição |
-|---|---|
-| `id` | Identificador interno do registro. |
-| `id_cliente` | Código único do cliente. |
-| `razao_social` | Razão social do cliente. |
-| `cnpj_normalizado` | CNPJ sem pontuação. |
-| `telefone_normalizado` | Telefone tratado. |
-| `email` | Endereço eletrônico. |
-| `bairro_normalizado` | Bairro padronizado. |
-| `cep_normalizado` | CEP sem pontuação. |
-| `data_cadastro_normalizado` | Data de cadastro. |
-| `vendedor_id` | Referência ao vendedor responsável. |
-
-**Identificador:** `id`.
-
-**Regra de unicidade adicional:** `id_cliente` não pode ser repetido.
-
-### Relacionamento: Vendedor atende Cliente
-
-Um vendedor pode estar associado a vários clientes.
-
-Cada cliente deve estar associado a exatamente um vendedor.
-
-**Cardinalidade:** Vendedor (1) → (N) Cliente.
-
-### Representação visual do MER
+## MER
 
 ```mermaid
 flowchart LR
-V["VENDEDOR"] ---|"1"| R{"ATENDE"}
-R ---|"N"| C["CLIENTE"]
+    V[Vendedor] -->|"atende de zero a muitos"| C[Cliente]
+    O[Cliente original] -.->|"mesmo código quando importado"| C
+    O -.->|"zero ou mais mudanças"| A[Auditoria]
+    O -.->|"zero ou mais alertas"| I[Inconsistência]
 ```
 
-## 3. DER — Diagrama Entidade-Relacionamento
+Cada cliente possui exatamente um responsável. Os traços descontínuos representam associações pelo código da origem. Clientes cadastrados pela API podem não possuir um original. Um cadastro removido pode deixar evidências históricas. Somente a relação vendedor–cliente possui chave estrangeira.
 
-O DER representa as tabelas físicas do PostgreSQL, seus atributos e as respectivas chaves.
+## DER
 
 ```mermaid
 erDiagram
-    VENDAS_VENDEDOR ||--o{ VENDAS_CLIENTE : atende
-
-    VENDAS_VENDEDOR {
-        int id_vendedor PK
-        varchar nome_vendedor
+    carteira_vendedor ||--o{ carteira_cliente : atende
+    carteira_vendedor {
+        bigint id_vendedor PK
+        varchar nome_vendedor "150"
     }
-
-    VENDAS_CLIENTE {
-        int id PK
-        varchar id_cliente UK
-        varchar razao_social
-        varchar cnpj_normalizado
-        varchar telefone_normalizado
-        varchar email
-        varchar bairro_normalizado
-        varchar cep_normalizado
+    carteira_cliente {
+        varchar id_cliente PK "20"
+        bigint vendedor_id FK
+        varchar razao_social "255"
         date data_cadastro_normalizado
-        int vendedor_id FK
+        varchar cnpj_normalizado "14, índice"
+        varchar email "254, nulo"
+        varchar telefone_normalizado "32, nulo"
+        varchar cep_normalizado "8, nulo"
+        varchar bairro_normalizado "160, nulo"
+        text chave_bairro "interna"
+    }
+    carteira_clienteoriginal {
+        bigint id PK
+        varchar id_cliente UK "20"
+        jsonb dados_originais
+        timestamptz data_importacao
+    }
+    carteira_auditoria {
+        bigint id PK
+        varchar id_cliente "20, índice"
+        varchar campo_alterado "64"
+        text motivo_alteracao
+        text valor_original "nulo"
+        text valor_tratado "nulo"
+        timestamptz data_registro "nulo"
+    }
+    carteira_inconsistencia {
+        bigint id PK
+        varchar id_cliente "20, índice"
+        varchar campo "100"
+        text valor_original "nulo"
+        text valor_tratado "nulo"
+        text tipo_inconsistencia
+        timestamptz data_registro
     }
 ```
 
-### 3.1. Chaves e relacionamento
+PK é chave primária, FK é estrangeira e UK indica unicidade. Os comprimentos aparecem nos atributos varchar. Somente os campos marcados admitem nulo. O código textual identifica a ficha na API e na base. A exclusão do vendedor vinculado é restrita por RESTRICT. A chave geográfica é recalculada em Cliente.save e não é pública. As edições de bairro devem passar pelo método save. Alterações em massa com update não o executam.
 
-- **PK de `vendas_vendedor`:** `id_vendedor`.
-- **PK de `vendas_cliente`:** `id`.
-- **Restrição UNIQUE de `vendas_cliente`:** `id_cliente`.
-- **FK de `vendas_cliente`:** `vendedor_id`, que referencia `vendas_vendedor(id_vendedor)`.
-
-### 3.2. Campos obrigatórios
-
-Na tabela `vendas_vendedor`, os campos `id_vendedor` e `nome_vendedor` são obrigatórios.
-
-Na tabela `vendas_cliente`, são obrigatórios `id`, `id_cliente`, `razao_social`, `cnpj_normalizado`, `data_cadastro_normalizado` e `vendedor_id`.
-
-Os demais campos permitem valores nulos.
-
-## 4. Verificação da estrutura
-
-As estruturas foram consultadas diretamente no PostgreSQL em 20/11/2026, utilizando os comandos:
-
-```bash
-sudo -u postgres psql -P pager=off -d primora_db -c "\d vendas_cliente"
-sudo -u postgres psql -P pager=off -d primora_db -c "\d vendas_vendedor"
-```
-
-As consultas confirmaram as chaves primárias, a restrição de unicidade e o relacionamento entre as duas tabelas.
-
-Durante a consulta, o PostgreSQL apresentou um aviso de incompatibilidade entre a versão de *collation* registrada no banco (2.39) e a disponibilizada pelo sistema operacional (2.43).
-
-O aviso não impediu as consultas. Sua correção não foi realizada nesta etapa, para evitar alterações desnecessárias no banco durante a elaboração dos modelos.
-
-## 5. Situação da modelagem
-
-O MER e o DER foram elaborados com base na estrutura das duas tabelas de negócio existentes no banco consultado.
-
-A documentação deverá ser conferida novamente caso sejam acrescentadas novas entidades ou alterados os relacionamentos antes da entrega final.
-
-## 6. Registro da sessão — 20/11/2026
-
-### Atividades realizadas
-
-1. Consulta das 13 tabelas existentes no banco `primora_db`.
-2. Identificação das duas tabelas de negócio: `vendas_cliente` e `vendas_vendedor`.
-3. Consulta das estruturas das duas tabelas, incluindo atributos, tipos, chaves e restrições.
-4. Confirmação do relacionamento de cardinalidade 1:N entre vendedores e clientes.
-5. Elaboração do MER conceitual com representação gráfica em Mermaid.
-6. Elaboração do DER com atributos, chaves primárias, chave estrangeira e restrição de unicidade.
-7. Verificação dos dois diagramas na visualização Markdown do VS Code.
-8. Correção da representação gráfica do MER para evitar ligações duplicadas.
-
-### Ocorrência identificada
-
-O PostgreSQL apresentou um aviso de incompatibilidade entre as versões de collation 2.39 e 2.43.
-
-As consultas foram concluídas normalmente. A correção do aviso ficou pendente de avaliação.
-
-### Resultado
-
-MER e DER elaborados e visualizados com sucesso no repositório pessoal.
-
-A modelagem representa as duas tabelas de negócio identificadas no banco consultado. Caso a estrutura do projeto final seja alterada, os modelos deverão ser revisados.
+O modelo da aplicação tem 30 colunas nas cinco tabelas. Na tabela histórica de auditoria, a data é a da gravação. A sugestão de bairro de uma inconsistência é evidência de comparação e não altera a ficha. Não usar as tabelas de outros projetos para esta migração.

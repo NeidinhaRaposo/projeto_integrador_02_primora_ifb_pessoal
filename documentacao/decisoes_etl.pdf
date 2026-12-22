@@ -1,0 +1,65 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3234 >>
+stream
+0.05 0.21 0.29 rg 0 687 595 155 re f
+BT 0.68 0.92 0.86 rg /F2 10 Tf 48 800 Td (FACULDADE SÃO FRANCISCO DE ASSIS    /    ESTÁGIO SUPERVISIONADO) Tj ET
+BT 1 1 1 rg /F2 25 Tf 48 759 Td (Decisões do ETL individual) Tj ET
+BT 1 1 1 rg /F1 12 Tf 48 729 Td (Neidiman Raposo Lima    |    Distribuidora Vetor    |    22/12/2026) Tj ET
+BT 0.01 0.35 0.34 rg /F2 14 Tf 48 650 Td (01    Preservar a origem) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 628 Td (O CSV contém 47 clientes fictícios e 11 colunas. A leitura textual preserva zeros) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 613 Td (iniciais. Cada cadastro original permanece em JSON e as mudanças registram o campo, o) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 598 Td (antes, o depois e o motivo. A retenção ocupa espaço adicional e permite revisar decisões) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 583 Td (sem perder o valor recebido.) Tj ET
+BT 0.01 0.35 0.34 rg /F2 14 Tf 48 550 Td (02    Automatizar o que é reproduzível) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 528 Td (O dicionário de bairros remove variações conhecidas. Guará, Guará I e Guará II continuam) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 513 Td (distintos. As 91 transformações incluem 33 grafias de bairro, 25 telefones, 24 datas e 9) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 498 Td (máscaras de CNPJ. Uma nova grafia não reconhecida exige revisão. A busca por trecho não) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 483 Td (interfere no agrupamento exato.) Tj ET
+BT 0.01 0.35 0.34 rg /F2 14 Tf 48 450 Td (03    Limitar a correção automática) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 428 Td (Os 47 CNPJs fictícios falham nos dígitos verificadores. Descartá-los eliminaria a) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 413 Td (amostra. Mantemos os números e registramos os alertas. Os 14 avisos de e-mail não) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 398 Td (justificam unir clientes. O cadastro sem bairro continua sem informação.) Tj ET
+BT 0.01 0.35 0.34 rg /F2 14 Tf 48 365 Td (04    Resolver divergências com evidência) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 343 Td (A referência salva do ViaCEP permite repetir o ensaio sem rede, embora possa envelhecer.) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 328 Td (Há 19 CEPs sem confirmação e 28 bairros para conferência, incluindo três casos do Areal.) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 313 Td (Uma sugestão postal não substitui o bairro informado. O lote é transacional e a repetição) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 298 Td (preserva as edições da API.) Tj ET
+BT 0.01 0.35 0.34 rg /F2 14 Tf 48 265 Td (05    Conferir os limites do resultado) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 243 Td (O ensaio em memória confirmou 47 clientes, 5 vendedores, 91 transformações e 109 alertas.) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 228 Td (Passaram 26 testes do ETL e 21 da aplicação individual. A confirmação em PostgreSQL) Tj ET
+BT 0.1 0.17 0.23 rg /F1 10.7 Tf 48 213 Td (permanece pendente. Conflitos de reimportação dependem de decisão humana.) Tj ET
+BT 0.1 0.17 0.23 rg /F1 9 Tf 48 56 Td (Assistência de IA: Codex \(OpenAI\), conforme a declaração de autoria da entrega.) Tj ET
+BT 0.1 0.17 0.23 rg /F2 9 Tf 48 37 Td (Relatório técnico individual    /    1 de 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3741
+%%EOF

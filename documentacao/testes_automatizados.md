@@ -1,207 +1,113 @@
-# Testes Automatizados — Projeto Primora
-
-**Data:** 20/11/2026  
-**Responsável:** Neidiman Raposo Lima  
-**Repositório:** projeto_integrador_02_primora_ifb_pessoal
-
-## 1. Objetivo
-
-Validar automaticamente as funções de padronização dos dados de clientes, verificando os resultados esperados para diferentes entradas, incluindo valores ausentes e formatos inválidos.
-
-Os testes foram desenvolvidos com a biblioteca `unittest`, do Python.
-
-## 2. Testes de padronização de bairros
-
-**Função:** `padronizar_bairro()`
-
-Foram realizados quatro testes:
-
-1. Conversão de `vte pires` para `Vicente Pires`.
-2. Conversão de `aguas claras - df` para `Águas Claras`.
-3. Preservação de um bairro não cadastrado no dicionário.
-4. Preservação de valores ausentes (`None`).
-
-**Resultado:** 4 testes aprovados.
-
-## 3. Testes de padronização de telefones
-
-**Função:** `padronizar_telefone()`
-
-Foram realizados cinco testes:
-
-1. Formatação de número celular.
-2. Formatação de celular com código internacional `+55`.
-3. Formatação de telefone fixo.
-4. Preservação de número com quantidade inválida de dígitos.
-5. Preservação de valores ausentes (`None`).
-
-**Resultado:** 5 testes aprovados.
-
-## 4. Testes de padronização de datas
-
-**Função:** `padronizar_data()`
-
-Foram realizados sete testes:
-
-1. Conversão de data com barras.
-2. Conversão de data com hífens.
-3. Conversão de data com mês escrito em inglês.
-4. Preservação de data já padronizada.
-5. Preservação de data inválida.
-6. Preservação de valores ausentes (`None`).
-7. Preservação de string vazia.
-
-**Resultado:** 7 testes aprovados.
-
-## 5. Testes de padronização de CNPJs
-
-**Função:** `padronizar_cnpj()`
-
-Foram realizados cinco testes:
-
-1. Aplicação da máscara em CNPJ com 14 dígitos.
-2. Preservação de CNPJ já formatado.
-3. Correção da apresentação de CNPJ com pontuação diferente.
-4. Preservação de valor com quantidade inválida de dígitos.
-5. Preservação de valores ausentes (`None`).
-
-**Resultado:** 5 testes aprovados.
-
-**Observação:** os testes verificam a formatação dos CNPJs, não a validade dos dígitos verificadores.
-
-## 6. Execução dos testes
-
-Comando utilizado:
-
-```bash
-python -m unittest discover -s testes -p "test_*.py" -v
-```
-
-### Histórico de execução
-
-| Etapa | Testes executados | Resultado |
-|---|---:|---|
-| Bairros | 4 | Aprovados |
-| Bairros e telefones | 9 | Aprovados |
-| Bairros, telefones e datas | 16 | Aprovados |
-| Bairros, telefones, datas e CNPJs | 21 | Aprovados |
-
-### Resultado final
-
-```text
-Ran 21 tests in 0.008s
-
-OK
-```
-
-**Total:** 21 testes automatizados aprovados, sem falhas.
-
-## 7. Observações sobre a execução
-
-A importação do módulo `scripts.tratamento_dados` também executou o processamento dos dados, gerando os seguintes resultados:
-
-| Operação | Quantidade |
-|---|---:|
-| Bairros padronizados | 33 |
-| Telefones padronizados | 25 |
-| Datas padronizadas | 24 |
-| CNPJs padronizados | 9 |
-| Registros de auditoria | 91 |
-| Inconsistências de e-mail identificadas | 14 |
-
-Os arquivos CSV de dados tratados e auditoria foram gerados novamente durante a execução.
-
-Essas quantidades representam o processamento do conjunto de dados, não o número de testes automatizados.
-
-## 8. Organização dos arquivos
-
-Os 21 testes foram inicialmente implementados em:
-
-`testes/test_tratamento_dados.py`
-
-Está prevista a separação por funcionalidade:
-
-```text
-testes/
-├── test_bairros.py
-├── test_telefones.py
-├── test_datas.py
-└── test_cnpjs.py
-```
-
-A reorganização deverá preservar todos os testes aprovados e ser seguida de uma nova execução para confirmar que nenhum teste foi perdido.
-
-## 9. Reorganização concluída — 20/11/2026
-
-Os 21 testes automatizados foram separados em quatro arquivos, conforme a funcionalidade:
-
-| Arquivo | Quantidade de testes |
-|---|---:|
-| `testes/test_bairros.py` | 4 |
-| `testes/test_telefones.py` | 5 |
-| `testes/test_datas.py` | 7 |
-| `testes/test_cnpjs.py` | 5 |
-| **Total** | **21** |
-
-Cada arquivo foi executado individualmente, com todos os testes aprovados.
-
-Durante a reorganização, a execução geral identificou 42 testes, pois o arquivo original `test_tratamento_dados.py` ainda continha os mesmos 21 testes.
-
-Após a confirmação de que os quatro novos arquivos funcionavam corretamente, o arquivo original foi excluído para eliminar a duplicação.
-
-### Validação final
-
-Comando executado:
-
-`python -m unittest discover -s testes -p "test_*.py" -v`
-
-Resultado:
-
-```text
-Ran 21 tests
-
-OK
-```
-
-**Conclusão:** reorganização concluída com sucesso, mantendo os 21 testes automatizados, sem duplicações ou falhas.
-
-## 10. Testes automatizados de consulta e validação de CEPs
-
-**Data:** 21/11/2026  
-**Arquivo:** `testes/test_ceps.py`  
-**Módulo testado:** `scripts/consulta_cep.py`
-
-### 10.1. Objetivo
-
-Validar o funcionamento das rotinas de consulta e validação de CEPs, utilizando simulações de respostas da API ViaCEP para evitar dependência de conexão com a internet durante os testes.
-
-### 10.2. Testes implementados
-
-Foram criados cinco testes automatizados:
-
-1. `test_cep_incompleto`: verifica a rejeição de CEPs com menos de oito dígitos.
-2. `test_cep_zerado`: verifica a rejeição de CEPs compostos exclusivamente por zeros.
-3. `test_cep_valido`: verifica a remoção da pontuação e o encaminhamento do CEP normalizado para consulta.
-4. `test_cep_nao_encontrado`: simula uma resposta da API indicando que o CEP não foi encontrado.
-5. `test_cep_encontrado`: simula uma consulta bem-sucedida e verifica os dados retornados.
-
-### 10.3. Execução
-
-Comando utilizado:
-
-`python -m unittest testes.test_ceps -v`
-
-**Resultado:** 5 testes executados, todos aprovados.
-
-**Tempo de execução:** 0,003 segundo.
-
-### 10.4. Resultado geral
-
-O projeto passa a contar com **26 testes automatizados aprovados**, distribuídos entre as funcionalidades de bairros, telefones, datas, CNPJs e CEPs.
-
-As respostas da API foram simuladas utilizando `unittest.mock`, sem realizar requisições externas durante a execução dos testes.
-
-### 10.5. Conclusão
-
-Os cinco cenários testados apresentaram os resultados esperados. A implementação dos testes foi concluída sem necessidade de alterações no módulo original de consulta de CEPs.
-
+# Catálogo de testes individuais
+
+Os 26 casos de dados preservam a lógica original de Neidiman. Os 21 de carteira foram elaborados com assistência de IA a partir do enunciado e dos dados. O cliente HTTP usa a infraestrutura do Django e as senhas de ensaio são geradas em memória. Consulte [procedimento e comandos](retomada_postgresql.md) e [resultados](validacao_ambiente_estagio.md).
+
+## testes/test_bairros.py · TestPadronizacaoBairros
+
+Verifica casos usuais e exceções do tratamento de bairros.
+
+| Método | Verificação |
+|---|---|
+| `test_vicente_pires` | Reconhece a abreviação de Vicente Pires. |
+| `test_aguas_claras` | Recupera a grafia acentuada de Águas Claras. |
+| `test_bairro_desconhecido` | Preserva o nome ausente do dicionário. |
+| `test_valor_ausente` | Mantém a ausência de bairro. |
+
+## testes/test_ceps.py · TestConsultaCEP
+
+Verifica casos usuais e exceções do tratamento de ceps.
+
+| Método | Verificação |
+|---|---|
+| `test_cep_incompleto` | Evita consulta com menos de oito dígitos. |
+| `test_cep_zerado` | Impede consultar o código composto só de zeros. |
+| `test_cep_valido` | Encaminha o CEP sem hífen ao serviço simulado. |
+| `test_cep_nao_encontrado` | Trata o indicador de endereço inexistente. |
+| `test_cep_encontrado` | Preserva os dados de endereço da resposta simulada. |
+
+## testes/test_cnpjs.py · TestPadronizacaoCNPJs
+
+Verifica casos usuais e exceções do tratamento de cnpjs.
+
+| Método | Verificação |
+|---|---|
+| `test_cnpj_sem_mascara` | Aplica a máscara aos dígitos puros. |
+| `test_cnpj_ja_formatado` | Evita duplicar a pontuação existente. |
+| `test_cnpj_com_pontuacao_diferente` | Uniformiza separadores alternativos. |
+| `test_cnpj_invalido` | Preserva a entrada fora do formato reconhecido. |
+| `test_valor_ausente` | Evita transformar ausência em texto. |
+
+## testes/test_datas.py · TestPadronizacaoDatas
+
+Verifica casos usuais e exceções do tratamento de datas.
+
+| Método | Verificação |
+|---|---|
+| `test_data_com_barras` | Converte dia, mês e ano separados por barras. |
+| `test_data_com_hifens` | Interpreta o dia antes do mês no formato brasileiro. |
+| `test_data_em_ingles` | Converte mês abreviado em inglês. |
+| `test_data_padronizada` | Mantém a data ISO inalterada. |
+| `test_data_invalida` | Preserva a data impossível para revisão. |
+| `test_valor_ausente` | Mantém o valor nulo. |
+| `test_string_vazia` | Preserva a entrada vazia. |
+
+## testes/test_telefones.py · TestPadronizacaoTelefones
+
+Verifica casos usuais e exceções do tratamento de telefones.
+
+| Método | Verificação |
+|---|---|
+| `test_celular` | Formata o celular com DDD. |
+| `test_celular_com_codigo_brasil` | Retira o código brasileiro antes de aplicar a máscara. |
+| `test_telefone_fixo` | Distingue a quantidade de dígitos do telefone fixo. |
+| `test_telefone_invalido` | Conserva o telefone inválido para revisão. |
+| `test_valor_ausente` | Mantém o valor ausente sem criar um número. |
+
+## carteira/tests.py · AcessoHTTP
+
+Verifica a fronteira entre usuários públicos, operadores e equipe do admin.
+
+| Método | Verificação |
+|---|---|
+| `test_login_invalido_nao_emite_chave` | Recusa segredo incorreto mesmo quando o usuário existe. |
+| `test_sem_identificacao_so_pode_consultar` | Recusa todos os verbos de escrita nas duas coleções antes da consulta. |
+| `test_chave_inventada_nao_autoriza_operacoes` | Não confunde a mera presença de cabeçalho com autenticação válida. |
+| `test_documentacao_publica_e_historico_reservado` | Confere contrato publicado, interfaces e ausência de rotas de auditoria. |
+| `test_administracao_interna_das_cinco_entidades` | Exige acesso de equipe para as tabelas e protege a trilha histórica. |
+
+## carteira/tests.py · Atendimento
+
+Acompanha a abertura, transferência e encerramento de um cadastro.
+
+| Método | Verificação |
+|---|---|
+| `test_registro_minimo_e_leitura_por_codigo` | Usa o código externo no endereço e preserva campos opcionais nulos. |
+| `test_validacao_de_entrada` | Rejeita formatos inválidos, vendedor inexistente e ausência de obrigatórios. |
+| `test_codigo_permanece_unico_e_estavel` | Não duplica um código nem troca a identidade em atualização parcial. |
+| `test_transferencia_entre_carteiras` | Exige realocação antes de remover o responsável anterior. |
+| `test_revisao_do_nome_comercial_do_vendedor` | Confere atualização integral e parcial no registro consultável. |
+| `test_correcao_e_encerramento_da_ficha` | Atualiza todos os campos, confere o resultado e remove a ficha. |
+| `test_edicao_parcial_atualiza_busca_e_preserva_identidade` | Confere a máscara de telefone e atualização da chave geográfica após PATCH. |
+| `test_carteira_inexistente` | As duas formas de consultar a mesma carteira sinalizam ausência. |
+
+## carteira/tests.py · AceiteDaAmostra
+
+Confronta a API com a amostra fictícia real do enunciado, sem rede.
+
+| Método | Verificação |
+|---|---|
+| `test_balanco_da_carga` | Conta os cinco conjuntos e identifica as três revisões do Areal. |
+| `test_total_regional_conserva_a_populacao` | Compara a agregação SQL com uma contagem independente em Python. |
+| `test_consulta_regional_tolera_acentos` | Pesquisa a mesma região com grafias distintas e abreviação por trecho. |
+| `test_selecao_exata_de_subdivisao` | A busca livre inclui as subdivisões e o filtro as separa. |
+| `test_carteiras_particionam_os_clientes` | Confere reciprocidade de rotas, filtro e cardinalidade de responsáveis. |
+| `test_busca_combinada_com_documento_formatado` | Localiza um código com máscara e rejeita a combinação contraditória. |
+| `test_reimportacao_respeita_edicao_e_exclusao` | Repete a carga após manutenção e verifica a retenção do original. |
+
+## carteira/tests.py · FalhaDeLote
+
+Verifica o isolamento da carga antes de qualquer cadastro persistido.
+
+| Método | Verificação |
+|---|---|
+| `test_erro_no_ultimo_arquivo_reverte_o_lote` | A indisponibilidade da última auditoria desfaz inclusive os originais. |

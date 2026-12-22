@@ -218,3 +218,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Configuração privada e artefatos locais do estágio
+/.resguardo-local/
+/entrega-local/
+*.[zZ][iI][pP]
+*.[zZ][iI][pP].sha256
+.env.*
+!.env.example
+.venv*/
+*.pem
+*.key
+*.pfx
+*.p12
+*.pgpass
+pgpass.conf
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+tmp/
+temp/
