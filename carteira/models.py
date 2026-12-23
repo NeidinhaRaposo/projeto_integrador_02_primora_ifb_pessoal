@@ -86,6 +86,10 @@ class ClienteOriginal(models.Model):
     dados_originais = models.JSONField()
     data_importacao = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        """Flexiona as duas palavras do rótulo exibido no painel administrativo."""
+        verbose_name_plural = "clientes originais"
+
     def __str__(self):
         """Exibe uma identificação legível do registro no painel administrativo."""
         return self.id_cliente

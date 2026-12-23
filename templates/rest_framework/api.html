@@ -1,0 +1,7 @@
+{% extends "rest_framework/base.html" %}
+
+{# Mantém a navegação original e identifica o projeto na aba e na barra da API. #}
+{% block title %}{% if name %}{{ name }} – {% endif %}API REST — Projeto Primora{% endblock %}
+{% block branding %}
+  <a class="navbar-brand" rel="nofollow" href="https://www.django-rest-framework.org/">API REST — Projeto Primora</a>
+{% endblock %}

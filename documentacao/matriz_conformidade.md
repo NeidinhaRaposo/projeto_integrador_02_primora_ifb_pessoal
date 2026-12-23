@@ -1,6 +1,6 @@
 # Matriz de conformidade · estágio individual
 
-Referências em requisitos/. A rubrica mencionada no desafio não acompanha os quatro arquivos fornecidos. Os números identificam controles desta revisão. **Local** indica execução no computador de desenvolvimento, **memória** identifica SQLite transitório, **inspeção** identifica conferência de código ou documento. A validação em PostgreSQL permanece pendente nos itens de persistência e na repetição da suíte. [Evidências](validacao_ambiente_estagio.md) · [Autoria](autoria.md)
+Referências em requisitos/. A rubrica mencionada no desafio não acompanha os quatro arquivos fornecidos. Os números identificam controles desta revisão. **Local** indica execução no computador de desenvolvimento, **memória** identifica SQLite transitório, **inspeção** identifica conferência de código ou documento. Persistência e suíte validadas no [Ubuntu com PostgreSQL](validacao_ubuntu.md). [Evidências](validacao_ambiente_estagio.md) · [Autoria](autoria.md)
 
 ## 02 - Desafio_1_Backend_ETL.pdf
 
@@ -9,7 +9,7 @@ Referências em requisitos/. A rubrica mencionada no desafio não acompanha os q
 | E01 | Extração em Python | scripts/analise_inicial.py e tratamento_dados.py | Local, 47 linhas e 11 campos |
 | E02 | Limpeza e enriquecimento | scripts/tratamento_dados.py, consulta_cep.py e comparar_enderecos.py | Local, seis derivados reproduzidos com cache |
 | E03 | Base para relatórios regionais | carteira/views.py, DistribuicaoRegional | Memória, dez grupos somam 47 |
-| E04 | Carga SQL | scripts/integracao_postgresql.py e carteira/models.py | Memória, carga, repetição e reversão. PostgreSQL pendente |
+| E04 | Carga SQL | scripts/integracao_postgresql.py e carteira/models.py | Memória, carga, repetição e reversão. PostgreSQL 16.15 validado |
 | E05 | Valor anterior, posterior e critério ou fonte | auditoria_tratamento.csv, auditoria_enderecos.csv, validacao_ceps.csv e Auditoria | 91 transformações com motivo e 109 alertas |
 | E06 | Testes automatizados da normalização | testes/test_*.py | Local, 26 sucessos |
 | E07 | Simular rede nos testes | testes/test_ceps.py | Cinco casos com validação local e mocks, sem ViaCEP ao vivo |
@@ -58,8 +58,8 @@ A parte de dados remete aos controles acima. Caminhos sob /api/ em carteira/urls
 | A14 | Todas as entidades no admin | carteira/admin.py | Registro dos cinco modelos testado |
 | A15 | Auditoria fora da API | HistoricoProtegido e URLs explícitas | Sem rota histórica no schema, acesso anônimo ao admin redirecionado, inclusão manual vedada |
 | A16 | OpenAPI com drf-spectacular | estagio/settings.py e estagio/urls.py | Schema validado com --fail-on-warn |
-| A17 | Redoc | redoc/ | HTTP 200, renderização visual pendente |
-| A18 | Interface interativa | docs/ | HTTP 200 e [manual](api_estagio.md), renderização visual pendente |
+| A17 | Redoc | redoc/ | HTTP 200, renderização confirmada no Firefox |
+| A18 | Interface interativa | docs/ | HTTP 200 e [manual](api_estagio.md), renderização confirmada no Firefox |
 
 ## Entregáveis técnicos
 
@@ -68,7 +68,7 @@ A parte de dados remete aos controles acima. Caminhos sob /api/ em carteira/urls
 | F01 | Repositório GitHub organizado | Pastas do pessoal conferidas. Publicação não autorizada nesta etapa |
 | F02 | Modelos, rotas, controle e regras | carteira/models.py, urls.py, views.py, contratos.py e scripts/ |
 | F03 | Dependências | requirements.txt, conferência de versões e pip check |
-| F04 | Migrações | carteira/migrations/0001_origem_e_carteira.py aplicada em memória, PostgreSQL pendente |
+| F04 | Migrações | 0001_origem_e_carteira e 0002_plural_clientes_originais aplicadas em memória e em PostgreSQL 16.15 |
 | F05 | Descrição no README | Objetivo, dados e funcionamento |
 | F06 | Criação de ambiente | README e [roteiro](retomada_postgresql.md) |
 | F07 | Instalação de pacotes | Comandos com Python da .venv |
@@ -76,6 +76,6 @@ A parte de dados remete aos controles acima. Caminhos sob /api/ em carteira/urls
 | F09 | Início do servidor | Comandos de createsuperuser e runserver no README |
 | F10 | API Markdown ou Swagger | Manual e duas interfaces HTTP |
 | F11 | MER | [Cinco entidades e relações](modelagem_banco.md) |
-| F12 | DER | [Chaves, tipos e nulabilidade](modelagem_banco.md). Conferir catálogo físico em casa |
+| F12 | DER | [Chaves, tipos e nulabilidade](modelagem_banco.md). Cinco tabelas, 30 nomes de colunas e vínculo de vendedor conferidos no PostgreSQL |
 
 O aceite final requer os passos da [retomada](retomada_postgresql.md) e revisão pessoal da autora. Os números da antiga experiência coletiva não constituem evidência desta versão.

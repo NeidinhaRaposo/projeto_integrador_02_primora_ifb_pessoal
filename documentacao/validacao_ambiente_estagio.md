@@ -1,5 +1,9 @@
 # Evidências da versão individual · 22/12/2026
 
+[Validação no Ubuntu e comandos Bash](validacao_ubuntu.md) · PostgreSQL 16.15 exclusivo na porta 55432 · 47 testes aprovados em 22/12/2026.
+
+## Registro anterior no Windows
+
 Windows, Python 3.14.11, pip 26.3, Django 6.1.3, Django REST Framework 3.18.3, drf-spectacular 0.30.0, pandas 3.1.0 e psycopg 3.3.9. O manifesto contém 17 itens diretos ou previamente fixados pelo ETL. A verificação foi feita na .venv local já existente. O ambiente de casa deverá ser criado do zero.
 
 | Verificação | Resultado observado |

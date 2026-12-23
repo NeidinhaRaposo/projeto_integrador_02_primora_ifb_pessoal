@@ -1,4 +1,4 @@
-# Relatório técnico · carga da Distribuidora Vetor
+# Relatório técnico · carga do Projeto Primora
 
 **Neidiman Raposo Lima · Faculdade São Francisco de Assis**
 

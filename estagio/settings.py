@@ -39,7 +39,8 @@ ROOT_URLCONF = 'estagio.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        # Prioriza a apresentação da API navegável sem modificar os pacotes instalados.
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -97,7 +98,9 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["rest_framework.authentication.TokenAuthentication"],
 }
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Carteira da Distribuidora Vetor",
+    # O template usa um script clássico. A versão flutuante exigiu módulos no Firefox.
+    "REDOC_DIST": "https://cdn.jsdelivr.net/npm/redoc@2.1.5",
+    "TITLE": "API REST — Projeto Primora",
     "VERSION": "1.0",
     "DESCRIPTION": "Consultas públicas e manutenção autenticada da carteira comercial.",
     "SERVE_INCLUDE_SCHEMA": False,

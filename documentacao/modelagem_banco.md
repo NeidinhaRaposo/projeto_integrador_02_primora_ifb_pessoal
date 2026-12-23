@@ -97,4 +97,4 @@ erDiagram
 - As cinco tabelas totalizam 30 colunas. Os números em `varchar` indicam comprimentos máximos. A tabela de auditoria registra a data de gravação.
 - Uma sugestão de bairro no histórico de inconsistências preserva a referência de comparação. Ela não altera a ficha automaticamente.
 
-A aplicação individual exige base dedicada. O catálogo físico do PostgreSQL ainda precisa ser conferido no computador pessoal.
+A aplicação individual exige base dedicada. O [ensaio no Ubuntu](validacao_ubuntu.md) conferiu as cinco tabelas, os nomes das 30 colunas e a chave estrangeira do vendedor no catálogo PostgreSQL.

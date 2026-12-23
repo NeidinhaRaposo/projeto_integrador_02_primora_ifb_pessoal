@@ -1,5 +1,9 @@
 # Retomar em casa · Windows, PowerShell e PostgreSQL
 
+[Validação no Ubuntu e comandos Bash](validacao_ubuntu.md) · PostgreSQL 16.15 exclusivo na porta 55432 · 47 testes aprovados em 22/12/2026.
+
+## Registro anterior no Windows
+
 A validação do servidor ainda está pendente. Use uma única janela do PowerShell para manter as variáveis abaixo. Confira cada saída e pare em caso de erro. As bases devem ser exclusivas da versão individual. Não reutilize o banco de projetos anteriores.
 
 ## 1. Receber a versão individual pelo GitHub privado

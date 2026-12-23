@@ -147,3 +147,27 @@ A revisão partiu da árvore pessoal limpa na revisão a7e7195. Consultei soment
 - **Navegação** — conferência de caminhos e fragmentos nos 21 Markdown por leitura local, incluindo links HTML e imagens. As 97 referências internas foram resolvidas. Os endereços externos e do servidor local ficaram fora dessa verificação.
 
 Os resultados de 26 testes de ETL e 21 da aplicação foram preservados como evidência anterior. A validação PostgreSQL segue pendente. Não executei testes funcionais, não instalei dependências e não alterei código-fonte. A revisão não inclui commit ou push.
+
+## 22/12/2026 · Validação individual no Ubuntu
+
+A partir de 0b0afcd, com assistência do Codex, a preparação preservou a .venv 3.12 e instalou as 17 versões fixadas na .venv314. A tentativa de instalação isolada não encontrou certifi. A repetição com acesso à rede resolveu o problema. Os seis derivados reproduzidos em cópia local coincidiram com a entrega. Os 47 testes passaram no ensaio em memória.
+
+O serviço em 5432 exigiu autenticação administrativa. O trabalho prosseguiu em PostgreSQL 16.15 exclusivo na porta 55432. A libpq resolveu o acesso ao socket abstrato após falha de resolução pelo psycopg. O catálogo foi conferido antes da criação do papel restrito e das duas bases UTF-8. O arquivo privado foi gerado com permissão 600. A execução aplicou 24 migrações, validou o OpenAPI e repetiu a integração. O novo scripts/conferir_entrega.py confirmou 5/47/47/91/109 nas duas cargas, os três clientes do Areal e os 47 vínculos. Passaram 26 testes de dados e 21 de carteira em PostgreSQL.
+
+O Firefox detectou a falha do Redoc apesar do HTTP 200. O ajuste em estagio/settings.py fixou a versão 2.1.5. As suítes passaram após a correção. O navegador confirmou o contrato, as 17 operações no Swagger, o login administrativo, as cinco listagens e a saída. O [registro da execução](validacao_ubuntu.md) reúne comandos, versões, erros, correções e resultados. README, matriz, modelagem, manuais e aceite foram atualizados. Permanecem a revisão acadêmica pessoal e a decisão sobre versionamento. Sem commit ou push.
+
+## 22/12/2026 · Identidade do Projeto Primora
+
+A revisão com assistência do Codex adotou **Projeto Primora** como nome do sistema. O painel usa **Administração do Projeto Primora**. A API navegável, o contrato OpenAPI, o Swagger e o Redoc usam **API REST — Projeto Primora**. O manual da API, o título do relatório técnico, a capa SVG e as descrições dos módulos acompanham a identificação. As referências ao cenário de origem e os identificadores técnicos foram preservados.
+
+O modelo local `templates/rest_framework/api.html` estende a base do Django REST Framework e altera apenas o título da aba e a marca na barra de navegação. Os testes existentes passaram a conferir o texto do login, das páginas públicas e do contrato. A revisão não incluiu cargas, alterações de modelos ou mudanças de permissões. Consulte a [verificação no Ubuntu](validacao_ubuntu.md#identidade-das-interfaces).
+
+## 22/12/2026 · Conferência visual pessoal e revisão final
+
+Neidiman Raposo Lima realizou pessoalmente, com sucesso, a conferência visual do login, do painel administrativo, da listagem dos 47 clientes, do Swagger e do Redoc.
+
+Após essa conferência, o plural de ClienteOriginal foi corrigido de “Cliente originais” para “Clientes originais”. O teste administrativo passou a conferir o texto no painel e na listagem de originais. A migração 0002_plural_clientes_originais registra apenas a opção verbose_name_plural. O plano indicou uma única pendência e o sqlmigrate confirmou que não havia SQL de alteração das tabelas. A migração foi aplicada na instância individual da porta 55432, após confirmação do destino.
+
+A revisão final executou check, makemigrations --check --dry-run, migrate --plan, sqlmigrate carteira 0002, migrate carteira 0002 --noinput, showmigrations carteira e migrate --check. Nenhuma migração ficou pendente. O verificador confirmou os totais 5/47/47/91/109 e os 47 vínculos. Passaram os 26 testes do ETL e os 21 da aplicação, estes em SQLite e PostgreSQL.
+
+A revisão do Git incluiu os arquivos rastreados e os novos elegíveis, as regras de exclusão e a busca por credenciais. Os exemplos de configuração geram ou solicitam segredos durante a execução. Os ambientes virtuais, a instância local e as credenciais ficaram fora do conjunto de arquivos para versionamento.

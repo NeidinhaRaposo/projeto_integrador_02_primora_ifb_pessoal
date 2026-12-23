@@ -1,5 +1,7 @@
 # Catálogo de testes individuais
 
+[Validação no Ubuntu e comandos Bash](validacao_ubuntu.md) · PostgreSQL 16.15 exclusivo na porta 55432 · 47 testes aprovados em 22/12/2026.
+
 Os 26 casos de dados preservam a lógica original de Neidiman. Os 21 de carteira foram elaborados com assistência de IA a partir do enunciado e dos dados. O cliente HTTP usa a infraestrutura do Django e as senhas de ensaio são geradas em memória. Consulte [procedimento e comandos](retomada_postgresql.md) e [resultados](validacao_ambiente_estagio.md).
 
 ## testes/test_bairros.py · TestPadronizacaoBairros
@@ -72,8 +74,8 @@ Verifica a fronteira entre usuários públicos, operadores e equipe do admin.
 | `test_login_invalido_nao_emite_chave` | Recusa segredo incorreto mesmo quando o usuário existe. |
 | `test_sem_identificacao_so_pode_consultar` | Recusa todos os verbos de escrita nas duas coleções antes da consulta. |
 | `test_chave_inventada_nao_autoriza_operacoes` | Não confunde a mera presença de cabeçalho com autenticação válida. |
-| `test_documentacao_publica_e_historico_reservado` | Confere contrato publicado, interfaces e ausência de rotas de auditoria. |
-| `test_administracao_interna_das_cinco_entidades` | Exige acesso de equipe para as tabelas e protege a trilha histórica. |
+| `test_documentacao_publica_e_historico_reservado` | Confere contrato publicado, interfaces e ausência de rotas de auditoria. Confere também a identidade do contrato, do Swagger, do Redoc e das listas HTML. |
+| `test_administracao_interna_das_cinco_entidades` | Exige acesso de equipe para as tabelas e protege a trilha histórica. Confere também o título de entrada do Admin. |
 
 ## carteira/tests.py · Atendimento
 

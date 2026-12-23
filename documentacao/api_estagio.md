@@ -1,4 +1,6 @@
-# Manual da API da Distribuidora Vetor
+# API REST — Projeto Primora
+
+[Validação no Ubuntu e comandos Bash](validacao_ubuntu.md) · PostgreSQL 16.15 exclusivo na porta 55432 · 47 testes aprovados em 22/12/2026.
 
 Após a [instalação](retomada_postgresql.md), use `http://127.0.0.1:8000` e mantenha a barra final nas URLs. Requisições e respostas de negócio usam JSON. GET é público. HEAD e OPTIONS são métodos técnicos permitidos. POST, PUT, PATCH e DELETE de negócio exigem `Authorization: Token <valor>`. Somente o POST de emissão recebe usuário e senha sem token prévio. A sessão Django do admin é separada da autenticação da API.
 

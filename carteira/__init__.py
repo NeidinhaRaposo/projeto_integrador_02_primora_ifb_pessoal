@@ -1,1 +1,1 @@
-"""Aplicativo de cadastros da Distribuidora Vetor."""
+"""Aplicativo de cadastros do Projeto Primora."""

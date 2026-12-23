@@ -1,4 +1,4 @@
-"""Cenários individuais de aceite dos documentos da Distribuidora Vetor."""
+"""Cenários individuais de aceite do Projeto Primora."""
 import io
 from collections import Counter
 from contextlib import redirect_stdout
@@ -63,10 +63,14 @@ class AcessoHTTP(TestCase):
 
     def test_documentacao_publica_e_historico_reservado(self):
         """Confere contrato publicado, interfaces e ausência de rotas de auditoria."""
-        for tela in ("docs", "redoc"):
-            self.assertEqual(self.client.get(f"/api/{tela}/").status_code, 200)
+        # Confere a identidade nas páginas HTML e no contrato consumido por elas.
+        titulo = "API REST — Projeto Primora"
+        for tela in ("docs", "redoc", "clientes", "vendedores"):
+            pagina = self.client.get(f"/api/{tela}/", HTTP_ACCEPT="text/html")
+            self.assertContains(pagina, titulo)
         resposta = self.client.get("/api/schema/", HTTP_ACCEPT="application/vnd.oai.openapi+json")
         self.assertEqual(resposta.status_code, 200)
+        self.assertEqual(resposta.data["info"]["title"], titulo)
         caminhos = resposta.data["paths"]
         seguranca = caminhos["/api/auth/token/"]["post"].get("security", [])
         self.assertFalse(any(seguranca))
@@ -78,6 +82,8 @@ class AcessoHTTP(TestCase):
 
     def test_administracao_interna_das_cinco_entidades(self):
         """Exige acesso de equipe para as tabelas e protege a trilha histórica."""
+        # A página pública de entrada deve identificar o painel do projeto.
+        self.assertContains(self.client.get(reverse("admin:login")), "Administração do Projeto Primora")
         modelos = list(apps.get_app_config("carteira").get_models())
         self.assertEqual(len(modelos), 5)
         for modelo in modelos:
@@ -88,6 +94,9 @@ class AcessoHTTP(TestCase):
             username="gestora", password=token_urlsafe()
         )
         self.client.force_login(gestora)
+        # Confere o plural que aparece no menu e na lista de registros de origem.
+        for pagina in ("admin:index", "admin:carteira_clienteoriginal_changelist"):
+            self.assertContains(self.client.get(reverse(pagina)), "Clientes originais")
         for modelo in (ClienteOriginal, Auditoria, Inconsistencia):
             prefixo = f"admin:carteira_{modelo._meta.model_name}"
             self.assertEqual(self.client.get(reverse(prefixo + "_changelist")).status_code, 200)

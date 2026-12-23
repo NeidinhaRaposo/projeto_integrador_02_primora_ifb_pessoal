@@ -3,7 +3,10 @@ from django.contrib import admin
 
 from .models import Auditoria, Cliente, ClienteOriginal, Inconsistencia, Vendedor
 
-admin.site.site_header = "Distribuidora Vetor · Administração"
+# O cabeçalho identifica a administração. A aba mantém o contexto de cada tela.
+admin.site.site_header = "Administração do Projeto Primora"
+admin.site.site_title = "Projeto Primora"
+admin.site.index_title = "Administração do Projeto Primora"
 
 
 @admin.register(Vendedor)

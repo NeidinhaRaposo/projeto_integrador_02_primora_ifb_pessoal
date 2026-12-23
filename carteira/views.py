@@ -1,4 +1,4 @@
-"""Recursos de manutenção e leitura da carteira da Distribuidora Vetor."""
+"""Recursos de manutenção e leitura da carteira do Projeto Primora."""
 from django.db.models import Count, F
 from django.db.models.deletion import RestrictedError
 from django.shortcuts import get_object_or_404
